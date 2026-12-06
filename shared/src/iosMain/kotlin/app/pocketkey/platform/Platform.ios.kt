@@ -1,4 +1,10 @@
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
+
 package app.pocketkey.platform
+
+import platform.Foundation.NSTimeZone
+import platform.Foundation.localTimeZone
+import platform.Foundation.dateWithTimeIntervalSince1970
 
 import platform.Foundation.NSDate
 import platform.Foundation.NSRecursiveLock
@@ -31,4 +37,4 @@ actual fun protectFile(path: String) {
 }
 
 actual fun tzOffsetMinutes(ms: Long): Int =
-    (platform.Foundation.NSTimeZone.localTimeZone.secondsFromGMTForDate(platform.Foundation.NSDate.dateWithTimeIntervalSince1970(ms / 1000.0)) / 60).toInt()
+    (NSTimeZone.localTimeZone.secondsFromGMTForDate(NSDate.dateWithTimeIntervalSince1970(ms / 1000.0)) / 60).toInt()

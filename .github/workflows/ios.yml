@@ -1,0 +1,48 @@
+# Baut die iOS-App auf einem Mac-Runner: unsigniertes IPA zum Sideloaden (AltStore/Sideloadly).
+# Ergebnis: Artefakt "PocketKey-iOS" und Branch "ios" (PocketKey.ipa).
+name: iOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: ios, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.konan
+          key: ios-${{ hashFiles('**/*.gradle.kts', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+      - name: Tests (Krypto, Tresor, Sync) auf iOS-Simulator
+        run: ./gradlew --no-daemon :shared:iosSimulatorArm64Test
+      - name: Xcode-Projekt erzeugen
+        run: brew install xcodegen && cd iosApp && xcodegen generate
+      - name: Bauen
+        run: |
+          xcodebuild -project iosApp/PocketKey.xcodeproj -scheme PocketKey -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: IPA packen
+        run: |
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/PocketKey.app out/Payload/
+          (cd out && zip -qry PocketKey.ipa Payload)
+          shasum -a 256 out/PocketKey.ipa
+      - uses: actions/upload-artifact@v4
+        with: { name: PocketKey-iOS, path: out/PocketKey.ipa }
+      - name: Auf Branch "ios" legen
+        run: |
+          cd out && rm -rf Payload && git init -q -b ios
+          printf 'PocketKey für iOS (unsigniert, %s)\n\nInstallation: PocketKey.ipa mit AltStore oder Sideloadly auf das iPhone laden.\n' "${GITHUB_SHA::7}" > README.md
+          git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "iOS ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios

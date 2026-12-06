@@ -1,0 +1,41 @@
+name: PocketKey
+options:
+  bundleIdPrefix: app.pocketkey
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  PocketKey:
+    type: application
+    platform: iOS
+    sources: [PocketKey]
+    scheme: {}
+    preBuildScripts:
+      - name: Kotlin-Framework
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+        basedOnDependencyAnalysis: false
+    info:
+      path: PocketKey/Info.plist
+      properties:
+        CFBundleDisplayName: PocketKey
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        CADisableMinimumFrameDurationOnPhone: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSLocalNetworkUsageDescription: "PocketKey gleicht deinen Tresor direkt mit deinen eigenen Geräten im WLAN ab (verschlüsselt, ohne Server)."
+        NSFaceIDUsageDescription: "Mit Face ID entsperrst du deinen Tresor, ohne das Master-Passwort einzutippen."
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.pocketkey
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "100"
+        FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: ["$(inherited)", "-framework", "Shared"]
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
