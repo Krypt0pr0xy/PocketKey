@@ -25,6 +25,15 @@ if [ -z "$WIN_JDK" ]; then
   WIN_JDK=$(ls -d "$JDK_CACHE"/jdk-"$HOST_VER"* 2>/dev/null | head -1 || true)
   [ -n "$WIN_JDK" ] || { echo "Windows-JDK passt nicht zu Java $HOST_VER"; exit 1; }
 fi
+# Linux: Temurin-JDK (mit AWT/X11); das System-JDK auf dem Build-Server ist headless
+LIN_JDK=$(ls -d "$JDK_CACHE"/linux/jdk-"$HOST_VER"* 2>/dev/null | head -1 || true)
+if [ -z "$LIN_JDK" ]; then
+  mkdir -p "$JDK_CACHE/linux"
+  curl -sfL -o "$JDK_CACHE/linux/l.tgz" "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse"
+  (cd "$JDK_CACHE/linux" && tar xzf l.tgz && rm l.tgz)
+  LIN_JDK=$(ls -d "$JDK_CACHE"/linux/jdk-"$HOST_VER"* 2>/dev/null | head -1 || true)
+  [ -n "$LIN_JDK" ] || { echo "Linux-JDK passt nicht zu Java $HOST_VER"; exit 1; }
+fi
 MODS=java.base,java.desktop,java.logging,java.naming,java.sql,java.management,jdk.unsupported,jdk.crypto.ec,jdk.zipfs,jdk.accessibility,java.net.http,jdk.localedata
 JL="--add-modules $MODS --include-locales=de,en --strip-debug --no-header-files --no-man-pages --compress=zip-9"
 
@@ -36,7 +45,9 @@ cp desktop/build/dist/PocketKey-linux.jar desktop/build/dist/PocketKey-windows.j
 for os in windows linux; do
   P="$TMP/pkg-$os/PocketKey"; mkdir -p "$P/lib"
   if [ $os = windows ]; then jlink --module-path "$WIN_JDK/jmods" $JL --output "$P/runtime"; cp packaging/pocketkey.ico "$P/"
-  else jlink $JL --output "$P/runtime"; cp packaging/PocketKey.sh packaging/install.sh "$P/"; fi
+  else "$LIN_JDK/bin/jlink" --module-path "$LIN_JDK/jmods" $JL --output "$P/runtime"; cp packaging/PocketKey.sh packaging/install.sh "$P/"; fi
+  # Laufzeit muss eine Oberfläche haben (das System-JDK hier ist "headless")
+  if [ $os = linux ]; then [ -f "$P/runtime/lib/libawt_xawt.so" ] || { echo "Linux-Laufzeit ohne AWT" >&2; exit 1; }; fi
   cp desktop/build/dist/PocketKey-$os.jar "$P/lib/PocketKey.jar"
   [ $os = linux ] && cp packaging/LIESMICH.txt "$P/"
   cp docs/icon.png "$P/pocketkey.png"
