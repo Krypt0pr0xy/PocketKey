@@ -53,11 +53,25 @@ jobs:
           xcrun simctl io "$DEV" screenshot out/ios-simulator.png
           xcrun simctl spawn "$DEV" log show --last 3m --predicate 'process == "PocketKey"' --style compact 2>/dev/null | tail -80 > out/ios-log.txt || true
           tail -c 20000 out/ios-sim-build.txt > out/ios-sim-build-tail.txt; rm out/ios-sim-build.txt
+          echo "$DEV" > out/dev.txt
+      - name: UI-Test im Simulator (Tresor anlegen, Eintrag, Sperren, Entsperren)
+        id: uitest
+        continue-on-error: true
+        run: |
+          DEV=$(cat out/dev.txt)
+          xcodebuild test -project iosApp/PocketKey.xcodeproj -scheme PocketKey -configuration Debug \
+            -destination "id=$DEV" -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO > out/ios-uitest.txt 2>&1
+          RC=$?; cp ~/ios-ui-*.png out/ 2>/dev/null || true
+          grep -E "Test Case|error:|XCTAssert|passed|failed" out/ios-uitest.txt | tail -40 > out/ios-uitest-summary.txt
+          tail -c 30000 out/ios-uitest.txt > out/ios-uitest-tail.txt; rm out/ios-uitest.txt
+          exit $RC
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: PocketKey-iOS, path: out/ }
       - name: Auf Branch "ios" legen
+        if: always()
         run: |
+          echo "UI-Test: ${{ steps.uitest.outcome }}" > out/ios-uitest-result.txt
           cd out && rm -rf Payload && git init -q -b ios
           printf 'PocketKey für iOS (unsigniert, %s)\n\nInstallation: PocketKey.ipa mit AltStore oder Sideloadly auf das iPhone laden.\n' "${GITHUB_SHA::7}" > README.md
           git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "iOS ${GITHUB_SHA::7}"

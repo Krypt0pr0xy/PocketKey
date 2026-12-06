@@ -8,7 +8,8 @@ targets:
     type: application
     platform: iOS
     sources: [PocketKey]
-    scheme: {}
+    scheme:
+      testTargets: [PocketKeyUITests]
     preBuildScripts:
       - name: Kotlin-Framework
         script: |
@@ -39,4 +40,16 @@ targets:
         ENABLE_USER_SCRIPT_SANDBOXING: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+  PocketKeyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PocketKeyUITests]
+    dependencies:
+      - target: PocketKey
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: app.pocketkey.uitests
+        TEST_TARGET_NAME: PocketKey
         SWIFT_VERSION: "5.0"
