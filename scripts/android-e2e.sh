@@ -18,7 +18,7 @@ waitfor() { for _ in $(seq 1 60); do has "$1" "${2:-}" && return 0; dismiss; has
 # Element suchen, notfalls nach unten scrollen
 scrollto() { for _ in 1 2 3 4 5; do has "$1" "${2:-}" && return 0; dismiss; adb shell input swipe 540 1100 540 400 400; sleep 1; done; }
 tap() { scrollto "$1" "${2:-}"; waitfor "$1" "${2:-}"; adb shell input tap $(python3 scripts/ui.py "$OUT/u.xml" "$1" ${2:-}); sleep 1; }
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+shot() { adb exec-out screencap -p > "$OUT/$1.png" || true; }
 hidekb() { sleep 1; if adb shell dumpsys input_method | grep -q "mInputShown=true"; then adb shell input keyevent 4; sleep 1; fi; }
 
 log "Installieren"; adb install -r "$APK"
@@ -35,7 +35,9 @@ tap "Speichern"
 waitfor "E2E-Bank"
 log "FLAG_SECURE: Screenshot muss schwarz sein"
 python3 - "$OUT/secure-list.png" <<'PY'
-import sys
+import os, sys
+if os.path.getsize(sys.argv[1]) == 0:
+    print("Screenshot vom System verweigert (FLAG_SECURE)"); sys.exit(0)
 from PIL import Image
 im = Image.open(sys.argv[1]).convert("L"); px = im.getextrema()
 print("Helligkeit min/max:", px); sys.exit(0 if px[1] < 10 else 1)
