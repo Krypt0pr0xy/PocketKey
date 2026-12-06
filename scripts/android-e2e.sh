@@ -64,8 +64,9 @@ if [ -n "$HOST" ]; then
   log "Handy↔PC: warte auf Kopplungscode der PC-Seite"
   for _ in $(seq 1 450); do [ -f "$HOST/pair" ] && break; sleep 2; done
   read -r CODE HPORT < "$HOST/pair"
-  adb shell pm clear app.pocketkey
-  adb shell am start -n app.pocketkey/.MainActivity
+  adb shell am force-stop app.pocketkey; sleep 2
+  for _ in 1 2 3; do adb shell pm clear app.pocketkey | grep -q Success && break; sleep 3; done
+  sleep 3; adb shell am start -W -n app.pocketkey/.MainActivity; sleep 3
   tap "Mit Tresor auf anderem Gerät verbinden"
   tap "Kopplungscode"; adb shell input text "$CODE"; hidekb
   tap "Adresse (optional), z. B. 192.168.1.20"; adb shell input text "10.0.2.2:$HPORT"; hidekb
