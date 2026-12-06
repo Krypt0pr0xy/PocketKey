@@ -176,6 +176,34 @@ class Store(val dir: Path, private val fs: FileSystem = FileSystem.SYSTEM) {
         changed(false)
     }
 
+    /**
+     * Tresorschlüssel erneuern (nach Verlust/Diebstahl eines Geräts): neuer zufälliger Tresorschlüssel und neue Tresor-ID,
+     * alle Einträge neu verschlüsselt, Papierkorb-Grabsteine, Wiederherstellungsschlüssel und gekoppelte Geräte verworfen.
+     * Alte Geräte (und alte Sicherungen) können danach nichts Neues mehr entschlüsseln oder abgleichen.
+     */
+    fun rotateVaultKey(password: String, kdf: Kdf = slots?.kdf ?: Kdf.STANDARD) {
+        lock.withLock {
+            val old = keys ?: error("gesperrt")
+            val s = slots ?: error("kein Tresor")
+            VaultCrypto.unlock(s, password).wipe()          // wirft bei falschem Passwort
+            val (ns, nk) = VaultCrypto.create(password, kdf, device.name, nowMillis())
+            val now = nowMillis()
+            val fresh = HashMap<String, Record>()
+            for (r in records.values) {
+                if (r.deleted) continue
+                val e = VaultCrypto.openEntry(old, r) ?: continue
+                fresh[r.id] = Record(r.id, mapOf(device.id to 1L), now, false, VaultCrypto.sealEntry(nk, r.id, e))
+            }
+            slots = ns; keys = nk; old.wipe()
+            records.clear(); records.putAll(fresh)
+            overviewCache = null
+            persist()
+            runCatching { fs.delete(backupPath) }        // Sicherungskopie mit altem Schlüssel entfernen
+            peers = emptyMap(); write("peers.json", "[]")
+        }
+        changed(false)
+    }
+
     /** Neuen Wiederherstellungsschlüssel erzeugen (der alte wird ungültig). Ergebnis: Code zum Aufschreiben. */
     fun createRecoveryCode(): String {
         val code = lock.withLock {

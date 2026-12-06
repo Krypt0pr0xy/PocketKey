@@ -40,7 +40,7 @@ Implementierung: Auf Android und PC läuft BouncyCastle 1.82. Auf iOS läuft ein
 
 ## Restrisiken (offen benannt)
 - Ein **kompromittiertes, entsperrtes Gerät** (Schadsoftware, Root) kann alles lesen. Das gilt für jeden Passwort-Manager.
-- Ein **verlorenes gekoppeltes Gerät** kennt den Tresorschlüssel. Ändern des Master-Passworts schützt neue Schlüsselfächer, aber nicht Einträge, die das Gerät bereits gespeichert hat. Eine Rotation des Tresorschlüssels ist geplant.
+- Ein **verlorenes gekoppeltes Gerät** kennt den Tresorschlüssel (geschützt durch dessen Sperre und Master-Passwort). Abhilfe: *Einstellungen → Tresorschlüssel erneuern*. Dabei entstehen ein neuer Schlüssel und eine neue Tresor-ID, alles wird neu verschlüsselt, und Kopplungen, alte Sicherungen sowie der Wiederherstellungsschlüssel werden ungültig. Was das Gerät **vorher** schon gespeichert hatte, bleibt für einen Angreifer mit dem Master-Passwort lesbar. Deshalb danach auch die wichtigsten Passwörter ändern.
 - Auf der JVM lassen sich Strings (z. B. angezeigte Passwörter) nicht zuverlässig aus dem Speicher löschen. Schlüssel liegen als Byte-Arrays vor und werden beim Sperren überschrieben.
 - Ein Angreifer im selben Netz kann eine laufende Kopplungseinladung durch Fehlversuche verbrauchen (nur Störung, kein Datenabfluss).
 - Die Stärke hängt am Master-Passwort: empfohlen ist eine Passphrase mit mindestens 5 Wörtern (der Generator hilft).

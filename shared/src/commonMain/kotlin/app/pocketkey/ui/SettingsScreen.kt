@@ -60,6 +60,7 @@ fun SettingsScreen(a: AppState, bottomBar: @Composable () -> Unit) {
     val scope = rememberCoroutineScope()
     var rename by remember { mutableStateOf(false) }
     var changePw by remember { mutableStateOf(false) }
+    var rotate by remember { mutableStateOf(false) }
     var recoveryCode by remember { mutableStateOf<String?>(null) }
     var confirmRecovery by remember { mutableStateOf(false) }
     var confirmExport by remember { mutableStateOf(false) }
@@ -105,7 +106,9 @@ fun SettingsScreen(a: AppState, bottomBar: @Composable () -> Unit) {
                 if (slots != null) Hint("Schlüsselableitung: Argon2id, ${slots.kdf.m / 1024} MiB, ${slots.kdf.t} Durchläufe, ${slots.kdf.p} Threads · zuletzt geändert ${fmtTime(slots.changed)}" + if (slots.changedBy.isNotBlank()) " auf ${slots.changedBy}" else "")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { changePw = true }) { Text("Master-Passwort ändern") }
+                    TextButton(onClick = { rotate = true }) { Text("Tresorschlüssel erneuern") }
                 }
+                Hint("Gerät verloren oder gestohlen? Tresorschlüssel erneuern: Alles wird neu verschlüsselt, alte Geräte und alte Sicherungen werden ausgesperrt. Deine anderen Geräte koppelst du danach neu.")
                 Hint(if (slots?.recovery?.isNotEmpty() == true) "Ein Wiederherstellungsschlüssel ist eingerichtet. Damit kommst du an den Tresor, wenn du das Master-Passwort vergisst – bewahre ihn offline auf (ausgedruckt, Tresor)." else "Kein Wiederherstellungsschlüssel. Ohne Master-Passwort ist der Tresor dann verloren – niemand kann ihn zurücksetzen.")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { confirmRecovery = true }) { Text(if (slots?.recovery?.isNotEmpty() == true) "Neuen Schlüssel erzeugen" else "Wiederherstellungsschlüssel erzeugen") }
@@ -156,6 +159,7 @@ fun SettingsScreen(a: AppState, bottomBar: @Composable () -> Unit) {
     }
     if (rename) TextDialog("Gerät umbenennen", a.device.name, onDismiss = { rename = false }) { a.renameDevice(it) }
     if (changePw) ChangePasswordDialog(a) { changePw = false }
+    if (rotate) RotateKeyDialog(a) { rotate = false }
     if (confirmRecovery) ConfirmDialog("Wiederherstellungsschlüssel erzeugen?", "Ein bisheriger Schlüssel wird ungültig. Der neue wird nur einmal angezeigt.", "Erzeugen", { confirmRecovery = false }) {
         recoveryCode = a.store.createRecoveryCode(); a.refresh()
     }
@@ -222,6 +226,36 @@ private fun ChangePasswordDialog(a: AppState, onDismiss: () -> Unit) {
                     a.changePassword(pw, kdf); onDismiss()
                 }
             }) { Text("Ändern") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !a.busy) { Text("Abbrechen") } },
+    )
+}
+
+@Composable
+private fun RotateKeyDialog(a: AppState, onDismiss: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    var pw by remember { mutableStateOf("") }
+    var err by remember { mutableStateOf<String?>(null) }
+    AlertDialog(
+        onDismissRequest = { if (!a.busy) onDismiss() },
+        title = { Text("Tresorschlüssel erneuern?") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Ein neuer Tresorschlüssel wird erzeugt und alle Einträge werden neu verschlüsselt. Danach gilt:")
+                Hint("• Gekoppelte Geräte, alte Sicherungen und der Wiederherstellungsschlüssel werden ungültig.\n• Fingerabdruck/Face ID muss neu eingerichtet werden.\n• Andere eigene Geräte: dort Tresor entfernen und neu koppeln.\n• Papierkorb wird geleert.")
+                PasswordField(pw, { pw = it; err = null }, "Master-Passwort zur Bestätigung", Modifier.fillMaxWidth(), mono = false)
+                err?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                if (a.busy) Hint("Wird neu verschlüsselt …")
+            }
+        },
+        confirmButton = {
+            Button(enabled = !a.busy && pw.isNotEmpty(), onClick = {
+                scope.launch {
+                    try { a.rotateVaultKey(pw); onDismiss() }
+                    catch (_: WrongPasswordException) { err = "Passwort falsch" }
+                    catch (e: Exception) { err = e.message ?: "Fehler" }
+                }
+            }) { Text("Erneuern") }
         },
         dismissButton = { TextButton(onClick = onDismiss, enabled = !a.busy) { Text("Abbrechen") } },
     )

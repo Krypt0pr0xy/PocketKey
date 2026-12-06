@@ -149,4 +149,26 @@ class VaultTest {
         assertEquals("GitHub", chrome.title)
         assertNotNull(Csv.import("Title;Username;Password\nA;b;c\n").singleOrNull())
     }
+
+    @Test fun rotateVaultKeyLocksOutOldKey() {
+        val fs = Fs()
+        val s = store(fs)
+        s.create("korrekt pferd batterie", fastKdf)
+        val id = s.save(null, Entry(title = "Bank", password = "alt-geheim-123"))
+        val gone = s.save(null, Entry(title = "Weg"))
+        s.trash(gone); s.deleteForever(listOf(gone))
+        val oldMk = s.masterKeyForQuickUnlock()!!
+        val oldVault = s.slots!!.vaultId
+        assertFailsWith<WrongPasswordException> { s.rotateVaultKey("falsch") }
+        s.rotateVaultKey("korrekt pferd batterie")
+        assertTrue(s.slots!!.vaultId != oldVault)
+        assertEquals("alt-geheim-123", s.entry(id)!!.password)
+        assertEquals(1, s.manifest().size)   // Grabstein entfernt
+        assertTrue(s.peers.isEmpty())
+        // Alter Tresorschlüssel (z. B. von einem gestohlenen Gerät) öffnet die neue Datei nicht mehr
+        val s2 = store(fs)
+        assertFailsWith<Exception> { s2.unlockWithMaster(oldMk) }
+        s2.unlock("korrekt pferd batterie")
+        assertEquals("Bank", s2.entry(id)!!.title)
+    }
 }

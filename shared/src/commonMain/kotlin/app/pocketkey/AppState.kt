@@ -229,5 +229,13 @@ class AppState(val store: Store, val scope: CoroutineScope, val services: Platfo
         message = "Master-Passwort geändert – gilt nach dem nächsten Abgleich auf allen Geräten"
     }
 
+    suspend fun rotateVaultKey(password: String) {
+        work { store.rotateVaultKey(password) }
+        services.biometricClear(); updateSettings(settings.copy(biometric = false))
+        sync.stop(); sync.start()
+        message = "Tresorschlüssel erneuert – andere Geräte bitte neu koppeln"
+        refresh()
+    }
+
     fun refresh() { rev++; unlocked = store.isUnlocked; hasVault = store.hasVault; pendingJoin = store.isPendingJoin }
 }
