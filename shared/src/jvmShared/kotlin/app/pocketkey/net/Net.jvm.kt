@@ -68,7 +68,7 @@ actual object Net {
         return out.toList()
     }
 
-    actual fun localAddresses(): List<String> = runCatching {
+    actual fun localAddresses(): List<String> = System.getProperty("pocketkey.docsAddress")?.let { listOf(it) } ?: runCatching {
         NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback }
             .flatMap { ni -> ni.inetAddresses.toList().filterIsInstance<Inet4Address>().mapNotNull { it.hostAddress } }
     }.getOrDefault(emptyList())
