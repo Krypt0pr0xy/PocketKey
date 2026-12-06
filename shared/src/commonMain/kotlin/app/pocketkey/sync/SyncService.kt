@@ -210,6 +210,8 @@ class SyncService(
         for (m in store.settings.manualPeers) { val (h, port) = splitHost(m); syncAsync(h, port, null) }
     }
 
+    private class SelfConnectionException : Exception("Verbindung zu sich selbst")
+
     private fun acceptLoop(s: TcpServer) {
         while (true) {
             val c = s.accept() ?: break
@@ -258,7 +260,11 @@ class SyncService(
         try { session(ch, initiator = false, host = f.conn.remoteHost) } finally { ch.close() }
     }
 
+    private fun isSelf(host: String, port: Int) =
+        port == _status.value.tcpPort && (host.startsWith("127.") || host == "::1" || host == "localhost" || host in Net.localAddresses())
+
     private fun syncAsync(host: String, port: Int, peerId: String?) {
+        if (isSelf(host, port)) return
         val k = peerId ?: "$host:$port"
         val go = lock.withLock {
             if ((backoff[k] ?: 0) > nowMillis() || k in busy) false else { busy += k; true }
@@ -299,7 +305,8 @@ class SyncService(
         val peer: Hello
         if (initiator) { ch.sendText(JsonCfg.encodeToString(me)); peer = JsonCfg.decodeFromString(ch.recvText()) }
         else { peer = JsonCfg.decodeFromString(ch.recvText()); ch.sendText(JsonCfg.encodeToString(me)) }
-        if (peer.deviceId == store.device.id || peer.deviceId.length > 64 || peer.manifest.size > MAX_RECORDS) throw ProtocolException("ungültige Gegenstelle")
+        if (peer.deviceId == store.device.id) throw SelfConnectionException()
+        if (peer.deviceId.length > 64 || peer.manifest.size > MAX_RECORDS) throw ProtocolException("ungültige Gegenstelle")
         _status.update { it.copy(syncing = it.syncing + peer.deviceId) }
         dirty = false   // ab hier geht der aktuelle Stand (Manifest) mit
         try {
@@ -328,7 +335,7 @@ class SyncService(
                     address = when {
                         initiator -> "$host:$port"
                         // Gegenstelle hat sich authentisch gemeldet: ihre Adresse merken (iOS ohne Broadcast wird so erreichbar)
-                        peer.tcpPort in 1..65535 && Net.isLocal(host) -> "$host:${peer.tcpPort}"
+                        peer.tcpPort in 1..65535 && Net.isLocal(host) && !host.startsWith("127.") && host != "::1" -> "$host:${peer.tcpPort}"
                         else -> it.address
                     })
             }
