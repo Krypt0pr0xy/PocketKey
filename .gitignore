@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+keystore.properties
+*.jks
+*.pem
+.idea/
+*.iml
+*.apk
+keystore/
+dist/
+iosApp/*.xcodeproj
+iosApp/build/
