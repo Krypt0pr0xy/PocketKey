@@ -206,7 +206,10 @@ class IosServices : PlatformServices {
         return r != null
     }
 
-    override fun qrMatrix(text: String): Array<BooleanArray>? = null
+    override fun qrMatrix(text: String): Array<BooleanArray>? = iosQrMatrix(text)
+
+    override val canScanQr = true
+    override suspend fun scanQr(): String? = withContext(Dispatchers.Main) { controller?.let { iosScanQr(it) } }
 
     @Suppress("unused") private val keep = UIDevice.currentDevice
 }

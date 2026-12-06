@@ -6,7 +6,7 @@ Passwort-Manager für Android, iOS, Windows und Linux. Post-quanten-sicher, ohne
 - Android: https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey.apk
 - Windows: https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey-Setup.exe
 - Linux: https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey.deb oder `PocketKey-Linux.tar.gz`
-- iOS: Build über GitHub Actions (`.github/workflows/ios.yml`) als unsigniertes IPA zum Sideloaden
+- iOS: https://github.com/Krypt0pr0xy/PocketKey/raw/ios/PocketKey.ipa (unsigniert, per AltStore/Sideloadly; gebaut von GitHub Actions)
 
 ## Funktionen
 - Logins, sichere Notizen, Karten, Identitäten und WLAN, dazu eigene (auch verdeckte) Felder, Ordner und Schlagwörter

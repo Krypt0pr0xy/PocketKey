@@ -288,11 +288,11 @@ class SyncService(
         try { session(ch, initiator = true, host = host, port = port) } finally { ch.close() }
     }
 
-    @Serializable private data class Hello(val deviceId: String, val name: String, val platform: String, val slots: String, val manifest: Map<String, Map<String, Long>>)
+    @Serializable private data class Hello(val deviceId: String, val name: String, val platform: String, val slots: String, val manifest: Map<String, Map<String, Long>>, val tcpPort: Int = 0)
     @Serializable private data class Batch(val records: List<Record> = emptyList(), val done: Boolean = false)
 
     private fun session(ch: SecureChannel, initiator: Boolean, host: String, port: Int = 0) {
-        val me = Hello(store.device.id, store.device.name, platform, JsonCfg.encodeToString(store.slots ?: return), store.manifest())
+        val me = Hello(store.device.id, store.device.name, platform, JsonCfg.encodeToString(store.slots ?: return), store.manifest(), _status.value.tcpPort)
         val peer: Hello
         if (initiator) { ch.sendText(JsonCfg.encodeToString(me)); peer = JsonCfg.decodeFromString(ch.recvText()) }
         else { peer = JsonCfg.decodeFromString(ch.recvText()); ch.sendText(JsonCfg.encodeToString(me)) }
@@ -321,7 +321,12 @@ class SyncService(
             val now = nowMillis()
             store.updatePeer(peer.deviceId) {
                 it.copy(name = peer.name.take(60), platform = peer.platform.take(20), lastSync = now, lastSeen = now,
-                    address = if (initiator) "$host:$port" else it.address)
+                    address = when {
+                        initiator -> "$host:$port"
+                        // Gegenstelle hat sich authentisch gemeldet: ihre Adresse merken (iOS ohne Broadcast wird so erreichbar)
+                        peer.tcpPort in 1..65535 && Net.isLocal(host) -> "$host:${peer.tcpPort}"
+                        else -> it.address
+                    })
             }
             _status.update { it.copy(lastSyncAt = now, lastReceived = received, lastError = null, online = it.online + (peer.deviceId to now)) }
         } finally {

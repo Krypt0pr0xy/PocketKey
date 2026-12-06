@@ -26,6 +26,7 @@ targets:
         CADisableMinimumFrameDurationOnPhone: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSLocalNetworkUsageDescription: "PocketKey gleicht deinen Tresor direkt mit deinen eigenen Geräten im WLAN ab (verschlüsselt, ohne Server)."
+        NSCameraUsageDescription: "Die Kamera wird nur zum Scannen des Kopplungs-QR-Codes verwendet."
         NSFaceIDUsageDescription: "Mit Face ID entsperrst du deinen Tresor, ohne das Master-Passwort einzutippen."
         ITSAppUsesNonExemptEncryption: false
     settings:

@@ -51,6 +51,8 @@ class SyncTest {
         val id2 = b.save(null, Entry(title = "Mail", password = "x"))
         sb.localChanged()
         waitFor { a.entry(id2) != null }
+        // A hat sich die Adresse von B gemerkt (wichtig für iOS ohne Broadcast)
+        waitFor { a.peers[b.device.id]?.address?.isNotEmpty() == true }
         // Code ist verbraucht
         assertFailsWith<Exception> { SyncService(store(), scope, "T").join(listOf("127.0.0.1"), port, code) }
         sa.stop(); sb.stop()
