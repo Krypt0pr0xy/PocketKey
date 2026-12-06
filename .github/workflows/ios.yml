@@ -38,6 +38,18 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/PocketKey.app out/Payload/
           (cd out && zip -qry PocketKey.ipa Payload)
           shasum -a 256 out/PocketKey.ipa
+      - name: App im iPhone-Simulator starten (Bildschirmfoto)
+        run: |
+          xcodebuild -project iosApp/PocketKey.xcodeproj -scheme PocketKey -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
+            CODE_SIGNING_ALLOWED=NO build
+          DEV=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 1[0-9][^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$DEV" && xcrun simctl bootstatus "$DEV" -b
+          xcrun simctl install "$DEV" simbuild/Build/Products/Debug-iphonesimulator/PocketKey.app
+          xcrun simctl launch "$DEV" app.pocketkey
+          sleep 25
+          mkdir -p out && xcrun simctl io "$DEV" screenshot out/ios-simulator.png
+          xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "PocketKey"' --style compact | tail -50 > out/ios-log.txt || true
       - uses: actions/upload-artifact@v4
         with: { name: PocketKey-iOS, path: out/PocketKey.ipa }
       - name: Auf Branch "ios" legen

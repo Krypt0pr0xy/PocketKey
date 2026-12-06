@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# End-to-End-Test der Release-APK im Android-Emulator (GitHub Actions):
+# Tresor anlegen, Eintrag anlegen, FLAG_SECURE prüfen, Sperren im Hintergrund, wieder entsperren.
+set -euo pipefail
+APK=$1; OUT=$2; mkdir -p "$OUT"
+python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --user pillow
+PW=korrekt-pferd-batterie-42
+log() { echo "== $*"; }
+dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 || true; adb exec-out cat /sdcard/u.xml > "$OUT/u.xml" 2>/dev/null || true; }
+has() { dump; python3 scripts/ui.py "$OUT/u.xml" "$1" ${2:-} >/dev/null; }
+waitfor() { for _ in $(seq 1 60); do has "$1" "${2:-}" && return 0; sleep 2; done; log "NICHT GEFUNDEN: $1"; cp "$OUT/u.xml" "$OUT/fail.xml"; adb exec-out screencap -p > "$OUT/fail.png" || true; exit 1; }
+tap() { waitfor "$1" "${2:-}"; adb shell input tap $(python3 scripts/ui.py "$OUT/u.xml" "$1" ${2:-}); sleep 1; }
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+hidekb() { adb shell input keyevent 111; sleep 1; }
+
+log "Installieren"; adb install -r "$APK"
+adb shell am start -n app.pocketkey/.MainActivity
+tap "Neuen Tresor anlegen"
+tap "Master-Passwort"; adb shell input text "$PW"; hidekb
+tap "Wiederholen"; adb shell input text "$PW"; hidekb
+tap "Tresor anlegen"
+log "Warte auf Tresor (Argon2id 128 MiB)"; waitfor "Alle Einträge"
+shot secure-list
+log "Neuer Eintrag"; tap "Neuer Eintrag"; tap "Login"
+tap "Titel"; adb shell input text "E2E-Bank"; hidekb
+tap "Speichern"
+waitfor "E2E-Bank"
+log "FLAG_SECURE: Screenshot muss schwarz sein"
+python3 - "$OUT/secure-list.png" <<'PY'
+import sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("L"); px = im.getextrema()
+print("Helligkeit min/max:", px); sys.exit(0 if px[1] < 10 else 1)
+PY
+log "Im Hintergrund sperren"; adb shell input keyevent 3; sleep 3
+adb shell am start -n app.pocketkey/.MainActivity
+waitfor "Entsperren"
+has "E2E-Bank" && { log "FEHLER: Eintrag trotz Sperre sichtbar"; exit 1; } || true
+tap "Master-Passwort"; adb shell input text "$PW"; adb shell input keyevent 66
+waitfor "E2E-Bank"
+log "Bildschirmfotos erlauben (nur für die Sichtprüfung)"
+tap "Einstellungen"
+for _ in 1 2 3 4 5 6; do has "Bildschirmfotos verhindern" && break; adb shell input swipe 500 1600 500 600 300; sleep 1; done
+tap "Bildschirmfotos verhindern"; sleep 1; shot settings
+tap "Tresor"; sleep 1; shot list
+tap "E2E-Bank"; sleep 1; shot detail
+tap "Generator"; sleep 1; shot generator
+log "OK: alle Schritte bestanden"; echo ok > "$OUT/RESULT"
