@@ -54,5 +54,6 @@ for _ in 1 2 3 4 5 6; do has "Bildschirmfotos verhindern" && break; adb shell in
 tap "Bildschirmfotos verhindern"; sleep 1; shot settings
 tap "Tresor"; sleep 1; shot list
 tap "E2E-Bank"; sleep 1; shot detail
+adb shell input keyevent 4; sleep 1
 tap "Generator"; sleep 1; shot generator
 log "OK: alle Schritte bestanden"; echo ok > "$OUT/RESULT"
