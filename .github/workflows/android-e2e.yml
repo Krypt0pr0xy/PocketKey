@@ -21,7 +21,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: APK bauen
-        run: ./gradlew --no-daemon :app:assembleRelease
+        run: ./gradlew --no-daemon :app:assembleRelease -PbuildId=9999999999
       - name: PC-Seite für Handy↔PC-Sync starten
         run: |
           mkdir -p "$RUNNER_TEMP/host"
