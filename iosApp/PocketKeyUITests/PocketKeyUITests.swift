@@ -42,6 +42,7 @@ final class PocketKeyUITests: XCTestCase {
         tap(app, "Speichern")
         XCTAssertTrue(el(app, "iOS-Bank").waitForExistence(timeout: 20), "Eintrag fehlt")
         shot("3-liste")
+        if el(app, "Zurück").exists { el(app, "Zurück").tap() }   // Detailansicht -> Liste
         // Sperren über das Schloss-Symbol, danach ist der Eintrag nicht mehr sichtbar
         tap(app, "Sperren")
         XCTAssertTrue(el(app, "Entsperren").waitForExistence(timeout: 20))

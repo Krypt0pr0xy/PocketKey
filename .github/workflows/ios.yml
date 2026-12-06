@@ -59,9 +59,9 @@ jobs:
         continue-on-error: true
         run: |
           DEV=$(cat out/dev.txt)
-          xcodebuild test -project iosApp/PocketKey.xcodeproj -scheme PocketKey -configuration Debug \
-            -destination "id=$DEV" -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO > out/ios-uitest.txt 2>&1
-          RC=$?; cp ~/ios-ui-*.png out/ 2>/dev/null || true
+          RC=0; xcodebuild test -project iosApp/PocketKey.xcodeproj -scheme PocketKey -configuration Debug \
+            -destination "id=$DEV" -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO > out/ios-uitest.txt 2>&1 || RC=$?
+          cp ~/ios-ui-*.png out/ 2>/dev/null || true
           grep -E "Test Case|error:|XCTAssert|passed|failed" out/ios-uitest.txt | tail -40 > out/ios-uitest-summary.txt
           tail -c 30000 out/ios-uitest.txt > out/ios-uitest-tail.txt; rm out/ios-uitest.txt
           exit $RC
