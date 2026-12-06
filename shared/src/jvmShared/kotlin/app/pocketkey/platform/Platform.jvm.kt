@@ -26,3 +26,5 @@ actual fun protectFile(path: String) {
         else java.io.File(path).run { setReadable(false, false); setReadable(true, true); setWritable(false, false); setWritable(true, true) }
     }
 }
+
+actual fun tzOffsetMinutes(ms: Long): Int = java.util.TimeZone.getDefault().getOffset(ms) / 60_000

@@ -22,3 +22,6 @@ expect fun startThread(name: String, block: () -> Unit)
 
 /** Datei nur für den Benutzer zugänglich machen (Unix 0600; iOS: Datenschutzklasse "Complete"). */
 expect fun protectFile(path: String)
+
+/** Abstand der lokalen Zeitzone zu UTC in Minuten zum Zeitpunkt [ms]. */
+expect fun tzOffsetMinutes(ms: Long): Int

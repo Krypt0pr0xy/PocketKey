@@ -29,3 +29,6 @@ actual fun protectFile(path: String) {
         )
     }
 }
+
+actual fun tzOffsetMinutes(ms: Long): Int =
+    (platform.Foundation.NSTimeZone.localTimeZone.secondsFromGMTForDate(platform.Foundation.NSDate.dateWithTimeIntervalSince1970(ms / 1000.0)) / 60).toInt()

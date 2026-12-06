@@ -1,0 +1,8 @@
+PocketKey für Linux (portable Version)
+======================================
+
+./PocketKey.sh starten, optional ./install.sh für einen Eintrag im Startmenü.
+Java muss nicht installiert sein (liegt im Ordner "runtime").
+
+Tresor (verschlüsselt) und Einstellungen: ~/.local/share/PocketKey
+Updates prüft die App selbst (nur mit gültiger Ed25519-Signatur).
