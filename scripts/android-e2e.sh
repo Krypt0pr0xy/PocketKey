@@ -8,7 +8,9 @@ PW=korrekt-pferd-batterie-42
 log() { echo "== $*"; }
 dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 || true; adb exec-out cat /sdcard/u.xml > "$OUT/u.xml" 2>/dev/null || true; }
 has() { dump; python3 scripts/ui.py "$OUT/u.xml" "$1" ${2:-} >/dev/null; }
-waitfor() { for _ in $(seq 1 60); do has "$1" "${2:-}" && return 0; sleep 2; done; log "NICHT GEFUNDEN: $1"; cp "$OUT/u.xml" "$OUT/fail.xml"; adb exec-out screencap -p > "$OUT/fail.png" || true; exit 1; }
+# Update-Dialog (CI-Build ist älter als die veröffentlichte Version) wegklicken
+dismiss() { if python3 scripts/ui.py "$OUT/u.xml" "Später" >/dev/null; then adb shell input tap $(python3 scripts/ui.py "$OUT/u.xml" "Später"); sleep 1; dump; fi; }
+waitfor() { for _ in $(seq 1 60); do has "$1" "${2:-}" && return 0; dismiss; has "$1" "${2:-}" && return 0; sleep 2; done; log "NICHT GEFUNDEN: $1"; cp "$OUT/u.xml" "$OUT/fail.xml"; adb exec-out screencap -p > "$OUT/fail.png" || true; exit 1; }
 tap() { waitfor "$1" "${2:-}"; adb shell input tap $(python3 scripts/ui.py "$OUT/u.xml" "$1" ${2:-}); sleep 1; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 hidekb() { adb shell input keyevent 111; sleep 1; }

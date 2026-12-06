@@ -39,19 +39,23 @@ jobs:
           (cd out && zip -qry PocketKey.ipa Payload)
           shasum -a 256 out/PocketKey.ipa
       - name: App im iPhone-Simulator starten (Bildschirmfoto)
+        continue-on-error: true
         run: |
+          mkdir -p out
+          DEV=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          echo "Gerät: $DEV" | tee out/ios-sim.txt
           xcodebuild -project iosApp/PocketKey.xcodeproj -scheme PocketKey -configuration Debug \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath simbuild \
-            CODE_SIGNING_ALLOWED=NO build
-          DEV=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone 1[0-9][^(]*\(([0-9A-F-]{36})\)' | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl boot "$DEV" && xcrun simctl bootstatus "$DEV" -b
+            -destination "id=$DEV" -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build > out/ios-sim-build.txt 2>&1 || { tail -80 out/ios-sim-build.txt; exit 1; }
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
           xcrun simctl install "$DEV" simbuild/Build/Products/Debug-iphonesimulator/PocketKey.app
-          xcrun simctl launch "$DEV" app.pocketkey
-          sleep 25
-          mkdir -p out && xcrun simctl io "$DEV" screenshot out/ios-simulator.png
-          xcrun simctl spawn "$DEV" log show --last 2m --predicate 'process == "PocketKey"' --style compact | tail -50 > out/ios-log.txt || true
+          xcrun simctl launch "$DEV" app.pocketkey | tee -a out/ios-sim.txt
+          sleep 30
+          xcrun simctl io "$DEV" screenshot out/ios-simulator.png
+          xcrun simctl spawn "$DEV" log show --last 3m --predicate 'process == "PocketKey"' --style compact 2>/dev/null | tail -80 > out/ios-log.txt || true
+          tail -c 20000 out/ios-sim-build.txt > out/ios-sim-build-tail.txt; rm out/ios-sim-build.txt
       - uses: actions/upload-artifact@v4
-        with: { name: PocketKey-iOS, path: out/PocketKey.ipa }
+        if: always()
+        with: { name: PocketKey-iOS, path: out/ }
       - name: Auf Branch "ios" legen
         run: |
           cd out && rm -rf Payload && git init -q -b ios
