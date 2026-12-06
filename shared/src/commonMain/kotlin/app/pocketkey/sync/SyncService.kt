@@ -113,7 +113,10 @@ class SyncService(
     }
 
     /** Lokale Änderung: sofort ankündigen. */
-    fun localChanged() { scope.launch(Dispatchers.IO) { announce(); pollKnown() } }
+    fun localChanged() { dirty = true; scope.launch(Dispatchers.IO) { announce(); pollKnown() } }
+
+    /** Lokale Änderung noch nicht an bekannte Geräte geschickt (dann nicht auf das Abfrage-Intervall warten). */
+    @kotlin.concurrent.Volatile private var dirty = false
 
     private fun discKey(): ByteArray? = store.syncKey()?.let { Discovery.discoveryKey(it) }
 
@@ -201,7 +204,7 @@ class SyncService(
         for (p in store.peers.values) {
             if (p.address.isEmpty()) continue
             val (h, port) = splitHost(p.address)
-            if (now - (_status.value.online[p.id] ?: 0) < 15_000 && p.lastSync > now - 60_000) continue
+            if (!dirty && now - (_status.value.online[p.id] ?: 0) < 15_000 && p.lastSync > now - 60_000) continue
             syncAsync(h, port, p.id)
         }
         for (m in store.settings.manualPeers) { val (h, port) = splitHost(m); syncAsync(h, port, null) }
@@ -298,6 +301,7 @@ class SyncService(
         else { peer = JsonCfg.decodeFromString(ch.recvText()); ch.sendText(JsonCfg.encodeToString(me)) }
         if (peer.deviceId == store.device.id || peer.deviceId.length > 64 || peer.manifest.size > MAX_RECORDS) throw ProtocolException("ungültige Gegenstelle")
         _status.update { it.copy(syncing = it.syncing + peer.deviceId) }
+        dirty = false   // ab hier geht der aktuelle Stand (Manifest) mit
         try {
             runCatching { JsonCfg.decodeFromString<KeySlots>(peer.slots) }.getOrNull()?.let { store.applyRemoteSlots(it) }
             val toSend = store.recordsFor(peer.manifest)

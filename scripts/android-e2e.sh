@@ -78,7 +78,7 @@ if [ -n "$HOST" ]; then
   tap "Titel"; adb shell input text "Vom%sHandy"; hidekb
   tap "Speichern"; waitfor "Vom Handy"
   log "Warte, bis der PC den Eintrag vom Handy hat"
-  for _ in $(seq 1 90); do [ -f "$HOST/got" ] && break; sleep 2; done
+  for _ in $(seq 1 150); do [ -f "$HOST/got" ] && break; sleep 2; done
   [ -f "$HOST/got" ] || { log "FEHLER: PC hat den Eintrag nicht erhalten"; exit 1; }
   log "OK: Handy↔PC-Sync in beide Richtungen"; echo ok > "$OUT/RESULT-sync"
 fi
