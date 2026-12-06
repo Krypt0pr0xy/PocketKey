@@ -30,7 +30,7 @@ class HostDemo {
         while (System.currentTimeMillis() < end) {
             if (s.overview().any { it.title == "Vom Handy" }) { File(dir, "got").writeText("ok\n"); println("Eintrag vom Handy empfangen"); break }
             val st = sync.status.value
-            if (s.peers.isEmpty() && (st.pairingCode == null || st.pairingExpires < System.currentTimeMillis() + 90_000)) offer()
+            if (s.peers.isEmpty() && (st.pairingCode == null || st.pairingExpires < System.currentTimeMillis() + 150_000)) offer()
             if (st.pairingCode == null && s.peers.isNotEmpty()) sync.syncNow()
             Thread.sleep(2000)
         }

@@ -63,6 +63,8 @@ HOST=${PK_HOST_DIR:-}
 if [ -n "$HOST" ]; then
   log "Handy↔PC: warte auf Kopplungscode der PC-Seite"
   for _ in $(seq 1 450); do [ -f "$HOST/pair" ] && break; sleep 2; done
+  # nur einen frischen Code nehmen (PC erneuert ihn alle ~2,5 Min.; gültig 5 Min.)
+  for _ in $(seq 1 120); do [ $(( $(date +%s) - $(stat -c %Y "$HOST/pair") )) -lt 60 ] && break; sleep 2; done
   read -r CODE HPORT < "$HOST/pair"
   adb shell am force-stop app.pocketkey; sleep 2
   for _ in 1 2 3; do adb shell pm clear app.pocketkey | grep -q Success && break; sleep 3; done
