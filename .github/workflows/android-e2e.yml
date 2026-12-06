@@ -22,6 +22,10 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: APK bauen
         run: ./gradlew --no-daemon :app:assembleRelease
+      - name: PC-Seite für Handy↔PC-Sync starten
+        run: |
+          mkdir -p "$RUNNER_TEMP/host"
+          (PK_HOST_DIR="$RUNNER_TEMP/host" ./gradlew --no-daemon :shared:desktopTest --tests '*HostDemo*' > "$RUNNER_TEMP/host.log" 2>&1 &)
       - name: Emulator-Test
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -31,10 +35,11 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash scripts/android-e2e.sh app/build/outputs/apk/release/app-release.apk e2e
+          script: PK_HOST_DIR=${{ runner.temp }}/host bash scripts/android-e2e.sh app/build/outputs/apk/release/app-release.apk e2e
       - name: Ergebnis ablegen
         if: always()
         run: |
-          mkdir -p e2e && cd e2e && git init -q -b e2e-android
+          mkdir -p e2e && tail -40 "$RUNNER_TEMP/host.log" > e2e/host.log 2>/dev/null || true
+          cd e2e && git init -q -b e2e-android
           git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm "Android-E2E ${GITHUB_SHA::7}" --allow-empty
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" e2e-android

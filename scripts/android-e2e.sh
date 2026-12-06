@@ -56,4 +56,28 @@ tap "Tresor"; sleep 1; shot list
 tap "E2E-Bank"; sleep 1; shot detail
 adb shell input keyevent 4; sleep 1
 tap "Generator"; sleep 1; shot generator
-log "OK: alle Schritte bestanden"; echo ok > "$OUT/RESULT"
+log "OK: Phase 1 bestanden"; echo ok > "$OUT/RESULT"
+
+# ---------- Phase 2: Handy ↔ PC (nur wenn die PC-Seite läuft, siehe HostDemo) ----------
+HOST=${PK_HOST_DIR:-}
+if [ -n "$HOST" ]; then
+  log "Handy↔PC: warte auf Kopplungscode der PC-Seite"
+  for _ in $(seq 1 450); do [ -f "$HOST/pair" ] && break; sleep 2; done
+  read -r CODE HPORT < "$HOST/pair"
+  adb shell pm clear app.pocketkey
+  adb shell am start -n app.pocketkey/.MainActivity
+  tap "Mit Tresor auf anderem Gerät verbinden"
+  tap "Kopplungscode"; adb shell input text "$CODE"; hidekb
+  tap "Adresse (optional), z. B. 192.168.1.20"; adb shell input text "10.0.2.2:$HPORT"; hidekb
+  tap "Verbinden"
+  log "Gekoppelt? Master-Passwort eingeben"
+  tap "Master-Passwort"; adb shell input text "$PW"; adb shell input keyevent 66
+  log "Warte auf Eintrag vom PC"; waitfor "Vom PC"
+  tap "Neuer Eintrag"; tap "Login"
+  tap "Titel"; adb shell input text "Vom%sHandy"; hidekb
+  tap "Speichern"; waitfor "Vom Handy"
+  log "Warte, bis der PC den Eintrag vom Handy hat"
+  for _ in $(seq 1 90); do [ -f "$HOST/got" ] && break; sleep 2; done
+  [ -f "$HOST/got" ] || { log "FEHLER: PC hat den Eintrag nicht erhalten"; exit 1; }
+  log "OK: Handy↔PC-Sync in beide Richtungen"; echo ok > "$OUT/RESULT-sync"
+fi
