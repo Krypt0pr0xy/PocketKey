@@ -5,11 +5,15 @@ set -euo pipefail
 APK=$1; OUT=$2; mkdir -p "$OUT"
 python3 -c "import PIL" 2>/dev/null || python3 -m pip install -q --user pillow
 PW=korrekt-pferd-batterie-42
-log() { echo "== $*"; }
+log() { echo "== $*" | tee -a "$OUT/steps.txt"; }
 dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 || true; adb exec-out cat /sdcard/u.xml > "$OUT/u.xml" 2>/dev/null || true; }
 has() { dump; python3 scripts/ui.py "$OUT/u.xml" "$1" ${2:-} >/dev/null; }
 # Update-Dialog (CI-Build ist älter als die veröffentlichte Version) wegklicken
-dismiss() { if python3 scripts/ui.py "$OUT/u.xml" "Später" >/dev/null; then adb shell input tap $(python3 scripts/ui.py "$OUT/u.xml" "Später"); sleep 1; dump; fi; }
+dismiss() {
+  for b in "Später" "Wait"; do   # Update-Dialog bzw. System-ANR-Dialog des Emulators
+    if python3 scripts/ui.py "$OUT/u.xml" "$b" >/dev/null; then adb shell input tap $(python3 scripts/ui.py "$OUT/u.xml" "$b"); sleep 1; dump; fi
+  done
+}
 waitfor() { for _ in $(seq 1 60); do has "$1" "${2:-}" && return 0; dismiss; has "$1" "${2:-}" && return 0; sleep 2; done; log "NICHT GEFUNDEN: $1"; cp "$OUT/u.xml" "$OUT/fail.xml"; adb exec-out screencap -p > "$OUT/fail.png" || true; exit 1; }
 # Element suchen, notfalls nach unten scrollen
 scrollto() { for _ in 1 2 3 4 5; do has "$1" "${2:-}" && return 0; dismiss; adb shell input swipe 540 1100 540 400 400; sleep 1; done; }
