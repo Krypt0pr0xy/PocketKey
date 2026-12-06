@@ -21,13 +21,17 @@ class HostDemo {
         s.create("korrekt-pferd-batterie-42"); s.renameDevice("CI-PC")
         s.save(null, Entry(title = "Vom PC", username = "anna", password = "PC-geheim-77"))
         val sync = SyncService(s, CoroutineScope(SupervisorJob() + Dispatchers.Default), "Linux"); sync.start()
-        val code = sync.startPairing()
-        File(dir, "pair.tmp").writeText("$code ${sync.status.value.tcpPort}\n"); File(dir, "pair.tmp").renameTo(File(dir, "pair"))
-        println("Kopplungscode $code Port ${sync.status.value.tcpPort}")
+        fun offer() {   // Code gilt 5 Minuten: abgelaufen -> neuen anbieten, solange noch nicht gekoppelt
+            val code = sync.startPairing()
+            File(dir, "pair.tmp").writeText("$code ${sync.status.value.tcpPort}\n"); File(dir, "pair.tmp").renameTo(File(dir, "pair"))
+        }
+        offer()
         val end = System.currentTimeMillis() + 25 * 60_000
         while (System.currentTimeMillis() < end) {
             if (s.overview().any { it.title == "Vom Handy" }) { File(dir, "got").writeText("ok\n"); println("Eintrag vom Handy empfangen"); break }
-            if (sync.status.value.pairingCode == null && s.peers.isNotEmpty()) sync.syncNow()
+            val st = sync.status.value
+            if (s.peers.isEmpty() && (st.pairingCode == null || st.pairingExpires < System.currentTimeMillis() + 90_000)) offer()
+            if (st.pairingCode == null && s.peers.isNotEmpty()) sync.syncNow()
             Thread.sleep(2000)
         }
         Thread.sleep(5000); sync.stop()
