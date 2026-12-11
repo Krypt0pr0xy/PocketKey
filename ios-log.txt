@@ -1,0 +1,80 @@
+2026-12-11 14:35:37.506 Df PocketKey[31761:14b67] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10340bb00; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x103505bf0; reason: UIWindowScene: 0x10340bb00: Window requested to become key in scene: 0x103505bf0
+2026-12-11 14:35:37.506 Df PocketKey[31761:14b67] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x103505bf0; contextId: 0x7180E928; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aapp.pocketkey-default
+2026-12-11 14:35:37.506 Df PocketKey[31761:14b67] [com.apple.UIKit:EventDeferring] [0x600002901110] Begin local event deferring requested for token: 0x600002605d40; environments: 1; reason: UIWindowScene: 0x10340bb00: Begin event deferring in keyboardFocus for window: 0x103505bf0
+2026-12-11 14:35:37.509 Df PocketKey[31761:14b67] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10340bb00> (45FD3FD0-F3C5-42DC-8AD7-37AE8EC9EE89)
+2026-12-11 14:35:37.509 Df PocketKey[31761:14b7e] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002107250; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aapp.pocketkey-default; status: ancestor> was:target
+2026-12-11 14:35:37.509 Df PocketKey[31761:14b7e] [com.apple.BackBoard:EventDelivery] observerPolicyDidChange: 0x600002107250 -> <_UIKeyWindowSceneObserver: 0x600000c0cae0>
+2026-12-11 14:35:37.510 Df PocketKey[31761:14b67] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.pocketkey-default  persistentID: 45FD3FD0-F3C5-42DC-8AD7-37AE8EC9EE89
+2026-12-11 14:35:37.510 Df PocketKey[31761:14b67] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-11 14:35:37.510 Df PocketKey[31761:14b67] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-11 14:35:37.510 Df PocketKey[31761:14b67] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-11 14:35:37.512 Df PocketKey[31761:14b67] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10340bb00> (45FD3FD0-F3C5-42DC-8AD7-37AE8EC9EE89)
+2026-12-11 14:35:37.512 Df PocketKey[31761:14b81] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-11 14:35:37.515 Df PocketKey[31761:14b81] [com.apple.xpc:session] [0x600002108f50] Session created.
+2026-12-11 14:35:37.515 Df PocketKey[31761:14b81] [com.apple.xpc:session] [0x600002108f50] Session created from connection [0x600003d043c0]
+2026-12-11 14:35:37.516 Df PocketKey[31761:14b81] [com.apple.xpc:connection] [0x600003d043c0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-11 14:35:37.516 Df PocketKey[31761:14b81] [com.apple.xpc:session] [0x600002108f50] Session activated
+2026-12-11 14:35:37.609 A  PocketKey[31761:14b67] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-11 14:35:37.717 Df PocketKey[31761:14b67] [com.apple.FileURL:default] kExcludedFromBackupXattrName set on path: /Users/runner/Library/Developer/CoreSimulator/Devices/47076EB9-5427-4D3A-85CA-454592ACB077/data/Containers/Data/Application/9F38BC4B-031A-4AA0-B90A-D9D05757C1E3/Library/Application Support/PocketKey
+2026-12-11 14:35:37.872 Df PocketKey[31761:14b7e] [com.apple.xpc:connection] [0x10360ab40] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-11 14:35:37.927 Df PocketKey[31761:14b7e] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-11 14:35:37.927 Df PocketKey[31761:14b7e] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x600001717a80>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1318 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e6965d48>
+2026-12-11 14:35:37.927 Df PocketKey[31761:14b7e] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002105c20> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x600001717a80>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 1318 (elapsed = 0))
+2026-12-11 14:35:37.950 Df PocketKey[31761:14b67] [com.apple.xpc:connection] [0x1036114a0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-11 14:35:37.955 Df PocketKey[31761:14b67] [com.apple.xpc:connection] [0x10341a110] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-11 14:35:37.955 Df PocketKey[31761:14b67] [com.apple.xpc:connection] [0x103405d00] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-11 14:35:38.236 Df PocketKey[31761:14b67] [com.apple.xpc:connection] [0x600003d24000] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-11 14:35:38.253 E  PocketKey[31761:14b67] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-11 14:35:38.253 E  PocketKey[31761:14b67] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-11 14:35:38.253 Df PocketKey[31761:14b67] [com.apple.xpc:connection] [0x600003d242d0] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-11 14:35:38.321 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:38.443 Df PocketKey[31761:14b7e] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-11 14:35:38.443 Df PocketKey[31761:14b7e] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x6000017090c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1318 (elapsed = 1), _expireHandler: (null)
+2026-12-11 14:35:38.443 Df PocketKey[31761:14b7e] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002105c20> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x6000017090c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 1318 (elapsed = 1))
+2026-12-11 14:35:38.443 Df PocketKey[31761:14b7e] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002105c20> for task identifier: 1
+2026-12-11 14:35:38.444 A  PocketKey[31761:14b7e] (RunningBoardServices) didChangeInheritances
+2026-12-11 14:35:38.665 A  PocketKey[31761:14b7d] (RunningBoardServices) didChangeInheritances
+2026-12-11 14:35:39.516 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.589 E  PocketKey[31761:14b67] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-11 14:35:39.589 E  PocketKey[31761:14b67] (libCoreFSCache.dylib) Errors found! Invalidating cache...
+2026-12-11 14:35:39.590 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.615 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.635 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.645 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.656 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.657 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.665 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.674 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.694 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.695 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.701 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.711 A  PocketKey[31761:14b67] (Metal) compiling shader
+2026-12-11 14:35:39.796 A  PocketKey[31761:14b70] (RunningBoardServices) didChangeInheritances
+2026-12-11 14:35:39.796 E  PocketKey[31761:14b67] [com.apple.os_eligibility:library] load_eligibility_plist: Failed to open /Users/runner/Library/Developer/CoreSimulator/Devices/47076EB9-5427-4D3A-85CA-454592ACB077/data/Containers/Data/Application/9F38BC4B-031A-4AA0-B90A-D9D05757C1E3/private/var/db/eligibilityd/eligibility.plist: No such file or directory(2)
+2026-12-11 14:35:39.798 Df PocketKey[31761:14b67] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [666F77C5-61E5-484E-B8D6-6D899C7CC2AD] (reporting strategy default)>
+2026-12-11 14:35:39.799 Df PocketKey[31761:14b67] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [E13F4F2E-2537-4BF4-BAF2-D651B080D4C6] (reporting strategy default)>
+2026-12-11 14:35:39.799 Df PocketKey[31761:14b67] [com.apple.network:activity] Set activity <nw_activity 50:1 [666F77C5-61E5-484E-B8D6-6D899C7CC2AD] (reporting strategy default)> as the global parent
+2026-12-11 14:35:39.799 Df PocketKey[31761:14b67] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-11 14:35:39.799 Df PocketKey[31761:14b67] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.pocketkey-default  persistentID: 45FD3FD0-F3C5-42DC-8AD7-37AE8EC9EE89
+2026-12-11 14:35:39.800 A  PocketKey[31761:14b67] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-11 14:35:39.802 A  PocketKey[31761:14b70] (RunningBoardServices) didChangeInheritances
+2026-12-11 14:35:39.813 Df PocketKey[31761:14b67] [com.apple.UIKit:EventDeferring] [0x600002901110] Scene target of event deferring environments did update: scene: 0x10340bb00; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-11 14:35:39.813 Df PocketKey[31761:14b67] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10340bb00; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Aapp.pocketkey-default
+2026-12-11 14:35:39.819 Df PocketKey[31761:14b67] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10340bb00> (45FD3FD0-F3C5-42DC-8AD7-37AE8EC9EE89)
+2026-12-11 14:35:39.821 Df PocketKey[31761:14b67] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.pocketkey-default  persistentID: 45FD3FD0-F3C5-42DC-8AD7-37AE8EC9EE89
+2026-12-11 14:35:39.821 Df PocketKey[31761:14b67] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-11 14:35:39.821 Df PocketKey[31761:14b67] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-11 14:35:39.822 Df PocketKey[31761:14b67] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-11 14:35:39.822 Df PocketKey[31761:14b67] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-11 14:35:39.824 Df PocketKey[31761:14b67] [com.apple.xpc:connection] [0x103510080] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-11 14:35:39.825 Df PocketKey[31761:14b67] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.pocketkey-default  persistentID: 45FD3FD0-F3C5-42DC-8AD7-37AE8EC9EE89
+2026-12-11 14:35:39.843 Df PocketKey[31761:14b67] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:app.pocketkey-default  persistentID: 45FD3FD0-F3C5-42DC-8AD7-37AE8EC9EE89
+2026-12-11 14:35:39.844 Df PocketKey[31761:14b67] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-11 14:35:39.844 Df PocketKey[31761:14b67] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-11 14:35:39.844 Df PocketKey[31761:14b67] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for: <(null): 0x0; > force: 1
+2026-12-11 14:35:39.846 Df PocketKey[31761:14b67] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-11 14:35:39.912 A  PocketKey[31761:14b7e] (RunningBoardServices) didChangeInheritances
+2026-12-11 14:35:39.924 Df PocketKey[31761:14b67] [com.apple.network:activity] <nw_activity 50:1 [666F77C5-61E5-484E-B8D6-6D899C7CC2AD] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3088ms
+2026-12-11 14:35:39.924 Df PocketKey[31761:14b67] [com.apple.network:activity] <nw_activity 50:2 [E13F4F2E-2537-4BF4-BAF2-D651B080D4C6] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3088ms
+2026-12-11 14:35:39.924 Df PocketKey[31761:14b67] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [666F77C5-61E5-484E-B8D6-6D899C7CC2AD] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-11 14:35:39.924 Df PocketKey[31761:14b67] [com.apple.network:activity] Unset the global parent activity

@@ -1,0 +1,380 @@
+bug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'PocketKeyUITests' from project 'PocketKey')
+    cd /Users/runner/work/PocketKey/PocketKey/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'PocketKeyUITests' from project 'PocketKey')
+    cd /Users/runner/work/PocketKey/PocketKey/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'PocketKeyUITests' from project 'PocketKey')
+    cd /Users/runner/work/PocketKey/PocketKey/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'PocketKeyUITests' from project 'PocketKey')
+    cd /Users/runner/work/PocketKey/PocketKey/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'PocketKeyUITests' from project 'PocketKey')
+    cd /Users/runner/work/PocketKey/PocketKey/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'PocketKeyUITests' from project 'PocketKey')
+    cd /Users/runner/work/PocketKey/PocketKey/iosApp
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/PlugIns/PocketKeyUITests.xctest (in target 'PocketKeyUITests' from project 'PocketKey')
+    cd /Users/runner/work/PocketKey/PocketKey/iosApp
+    builtin-RegisterExecutionPolicyException /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/PlugIns/PocketKeyUITests.xctest
+
+Touch /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/PlugIns/PocketKeyUITests.xctest (in target 'PocketKeyUITests' from project 'PocketKey')
+    cd /Users/runner/work/PocketKey/PocketKey/iosApp
+    /usr/bin/touch -c /Users/runner/work/PocketKey/PocketKey/simbuild/Build/Products/Debug-iphonesimulator/PocketKeyUITests-Runner.app/PlugIns/PocketKeyUITests.xctest
+
+note: Run script build phase 'Kotlin-Framework' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'PocketKey' from project 'PocketKey')
+2026-12-11 14:37:08.817622+0000 PocketKeyUITests-Runner[36008:95809] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-11 14:37:16.203.
+Test Suite 'PocketKeyUITests.xctest' started at 2026-12-11 14:37:16.206.
+Test Suite 'PocketKeyUITests' started at 2026-12-11 14:37:16.206.
+Test Case '-[PocketKeyUITests.PocketKeyUITests testVaultLifecycle]' started.
+    t =     0.00s Start Test at 2026-12-11 14:37:16.206
+    t =     0.95s Set Up
+    t =     0.96s Open app.pocketkey
+    t =     0.96s     Launch app.pocketkey
+    t =     0.96s         Terminate app.pocketkey:31761
+    t =     6.15s         Setting up automation session
+    t =     7.09s         Wait for app.pocketkey to idle
+    t =    10.46s Added attachment named '1-start'
+    t =    10.46s Waiting 30.0s for Any (First Match) to exist
+    t =    11.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.48s         Checking existence of `Any (First Match)`
+    t =    11.64s Find the Any (First Match)
+    t =    11.73s Checking existence of `"Neuen Tresor anlegen" Button`
+    t =    11.76s Tap "Neuen Tresor anlegen" Button
+    t =    11.77s     Wait for app.pocketkey to idle
+    t =    11.77s     Find the "Neuen Tresor anlegen" Button
+    t =    11.83s     Check for interrupting elements affecting "Neuen Tresor anlegen" Button
+    t =    11.99s     Synthesize event
+    t =    12.46s     Wait for app.pocketkey to idle
+    t =    12.47s Waiting 30.0s for Any (First Match) to exist
+    t =    13.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    13.52s         Checking existence of `Any (First Match)`
+    t =    13.55s Find the Any (First Match)
+    t =    13.63s Checking existence of `"Master-Passwort" TextView`
+    t =    13.69s Tap "Master-Passwort" TextView
+    t =    13.69s     Wait for app.pocketkey to idle
+    t =    13.70s     Find the "Master-Passwort" TextView
+    t =    13.73s     Check for interrupting elements affecting "Master-Passwort" TextView
+    t =    13.78s     Synthesize event
+    t =    14.09s     Wait for app.pocketkey to idle
+    t =    14.84s Type 'korrekt-pferd-batt...' into Target Application 'app.pocketkey'
+    t =    14.84s     Wait for app.pocketkey to idle
+    t =    17.63s     Find the Target Application 'app.pocketkey'
+    t =    18.44s     Check for interrupting elements affecting "PocketKey" Application
+    t =    18.51s     Synthesize event
+    t =    18.53s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    19.30s     Wait for app.pocketkey to idle
+    t =    19.31s Waiting 30.0s for Any (First Match) to exist
+    t =    20.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    20.35s         Checking existence of `Any (First Match)`
+    t =    20.55s Find the Any (First Match)
+    t =    20.72s Checking existence of `"Wiederholen" TextView`
+    t =    20.84s Tap "Wiederholen" TextView
+    t =    20.84s     Wait for app.pocketkey to idle
+    t =    20.84s     Find the "Wiederholen" TextView
+    t =    20.95s     Check for interrupting elements affecting "Wiederholen" TextView
+    t =    21.00s     Synthesize event
+    t =    21.34s     Wait for app.pocketkey to idle
+    t =    21.37s Type 'korrekt-pferd-batt...' into Target Application 'app.pocketkey'
+    t =    21.37s     Wait for app.pocketkey to idle
+    t =    21.44s     Find the Target Application 'app.pocketkey'
+    t =    21.50s     Check for interrupting elements affecting "PocketKey" Application
+    t =    21.54s     Synthesize event
+    t =    21.57s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    22.26s     Wait for app.pocketkey to idle
+    t =    22.57s Added attachment named '2-anlegen'
+    t =    22.57s Waiting 30.0s for Any (First Match) to exist
+    t =    23.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    23.65s         Checking existence of `Any (First Match)`
+    t =    23.83s         Capturing element debug description
+    t =    24.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    24.58s         Checking existence of `Any (First Match)`
+    t =    24.73s         Capturing element debug description
+    t =    25.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.58s         Checking existence of `Any (First Match)`
+    t =    25.81s         Capturing element debug description
+    t =    26.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.65s         Checking existence of `Any (First Match)`
+    t =    26.98s         Capturing element debug description
+    t =    27.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    27.59s         Checking existence of `Any (First Match)`
+    t =    28.16s         Capturing element debug description
+    t =    28.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    28.58s         Checking existence of `Any (First Match)`
+    t =    28.85s         Capturing element debug description
+    t =    29.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.59s         Checking existence of `Any (First Match)`
+    t =    29.88s         Capturing element debug description
+    t =    30.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.62s         Checking existence of `Any (First Match)`
+    t =    30.85s         Capturing element debug description
+    t =    31.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    31.66s         Checking existence of `Any (First Match)`
+    t =    31.81s         Capturing element debug description
+    t =    32.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.64s         Checking existence of `Any (First Match)`
+    t =    32.86s         Capturing element debug description
+    t =    33.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    33.60s         Checking existence of `Any (First Match)`
+    t =    33.77s         Capturing element debug description
+    t =    34.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.70s         Checking existence of `Any (First Match)`
+    t =    35.14s         Capturing element debug description
+    t =    35.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    35.66s         Checking existence of `Any (First Match)`
+    t =    35.85s         Capturing element debug description
+    t =    36.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    36.58s         Checking existence of `Any (First Match)`
+    t =    36.74s         Capturing element debug description
+    t =    37.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    37.66s         Checking existence of `Any (First Match)`
+    t =    37.92s         Capturing element debug description
+    t =    38.58s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    38.58s         Checking existence of `Any (First Match)`
+    t =    39.54s         Capturing element debug description
+    t =    39.64s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.64s         Checking existence of `Any (First Match)`
+    t =    40.07s         Capturing element debug description
+    t =    40.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    40.61s         Checking existence of `Any (First Match)`
+    t =    40.91s         Capturing element debug description
+    t =    41.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.65s         Checking existence of `Any (First Match)`
+    t =    41.88s         Capturing element debug description
+    t =    42.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.61s         Checking existence of `Any (First Match)`
+    t =    42.81s         Capturing element debug description
+    t =    43.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    43.65s         Checking existence of `Any (First Match)`
+    t =    44.50s         Capturing element debug description
+    t =    44.59s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    44.59s         Checking existence of `Any (First Match)`
+    t =    44.91s         Capturing element debug description
+    t =    45.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    45.63s         Checking existence of `Any (First Match)`
+    t =    45.87s         Capturing element debug description
+    t =    46.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    46.60s         Checking existence of `Any (First Match)`
+    t =    46.82s         Capturing element debug description
+    t =    47.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    47.67s         Checking existence of `Any (First Match)`
+    t =    47.87s         Capturing element debug description
+    t =    48.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    48.60s         Checking existence of `Any (First Match)`
+    t =    48.76s         Capturing element debug description
+    t =    49.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    49.60s         Checking existence of `Any (First Match)`
+    t =    50.11s         Capturing element debug description
+    t =    50.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    50.65s         Checking existence of `Any (First Match)`
+    t =    51.02s         Capturing element debug description
+    t =    51.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    51.62s         Checking existence of `Any (First Match)`
+    t =    52.20s         Capturing element debug description
+    t =    52.59s     Checking existence of `Any (First Match)`
+    t =    52.77s Collecting debug information to assist test failure triage
+    t =    52.78s     Requesting snapshot of accessibility hierarchy for app with pid 36585
+    t =    52.87s Swipe up Target Application 'app.pocketkey'
+    t =    52.87s     Wait for app.pocketkey to idle
+    t =    52.88s     Find the Target Application 'app.pocketkey'
+    t =    52.94s     Check for interrupting elements affecting "PocketKey" Application
+    t =    52.99s     Synthesize event
+    t =    53.42s     Wait for app.pocketkey to idle
+    t =    53.42s Waiting 3.0s for Any (First Match) to exist
+    t =    54.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    54.47s         Checking existence of `Any (First Match)`
+    t =    55.02s Find the Any (First Match)
+    t =    55.37s Checking existence of `"Tresor anlegen" Button`
+    t =    55.72s Tap "Tresor anlegen" Button
+    t =    55.72s     Wait for app.pocketkey to idle
+    t =    55.72s     Find the "Tresor anlegen" Button
+    t =    55.87s     Check for interrupting elements affecting "Tresor anlegen" Button
+    t =    55.93s     Synthesize event
+    t =    56.22s     Wait for app.pocketkey to idle
+    t =    57.08s Waiting 90.0s for Any (First Match) to exist
+    t =    58.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    58.12s         Checking existence of `Any (First Match)`
+    t =    58.85s         Capturing element debug description
+    t =    59.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    59.16s         Checking existence of `Any (First Match)`
+    t =    59.64s         Capturing element debug description
+    t =    60.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    60.08s         Checking existence of `Any (First Match)`
+    t =    60.59s         Capturing element debug description
+    t =    61.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    61.11s         Checking existence of `Any (First Match)`
+    t =    61.64s         Capturing element debug description
+    t =    62.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    62.16s         Checking existence of `Any (First Match)`
+    t =    63.02s         Capturing element debug description
+    t =    63.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.12s         Checking existence of `Any (First Match)`
+    t =    63.60s         Capturing element debug description
+    t =    64.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.14s         Checking existence of `Any (First Match)`
+    t =    64.67s         Capturing element debug description
+    t =    65.09s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    65.09s         Checking existence of `Any (First Match)`
+    t =    66.01s         Capturing element debug description
+    t =    66.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    66.11s         Checking existence of `Any (First Match)`
+    t =    66.70s         Capturing element debug description
+    t =    67.11s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    67.11s         Checking existence of `Any (First Match)`
+    t =    67.73s Waiting 30.0s for Any (First Match) to exist
+    t =    68.76s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    68.76s         Checking existence of `Any (First Match)`
+    t =    69.05s Find the Any (First Match)
+    t =    69.21s Checking existence of `"Neuer Eintrag" Button`
+    t =    69.32s Tap "Neuer Eintrag" Button
+    t =    69.32s     Wait for app.pocketkey to idle
+    t =    69.32s     Find the "Neuer Eintrag" Button
+    t =    69.39s     Check for interrupting elements affecting "Neuer Eintrag" Button
+    t =    69.59s     Synthesize event
+    t =    69.92s     Wait for app.pocketkey to idle
+    t =    70.03s Waiting 30.0s for Any (First Match) to exist
+    t =    71.04s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    71.05s         Checking existence of `Any (First Match)`
+    t =    71.19s Find the Any (First Match)
+    t =    71.46s Checking existence of `"Login" Button`
+    t =    71.60s Tap "Login" Button
+    t =    71.60s     Wait for app.pocketkey to idle
+    t =    71.61s     Find the "Login" Button
+    t =    71.76s     Check for interrupting elements affecting "Login" Button
+    t =    71.86s     Synthesize event
+    t =    72.19s     Wait for app.pocketkey to idle
+    t =    72.27s Waiting 30.0s for Any (First Match) to exist
+    t =    73.33s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    73.33s         Checking existence of `Any (First Match)`
+    t =    73.44s Find the Any (First Match)
+    t =    73.57s Checking existence of `"Titel" TextView`
+    t =    73.67s Tap "Titel" TextView
+    t =    73.67s     Wait for app.pocketkey to idle
+    t =    73.67s     Find the "Titel" TextView
+    t =    73.79s     Check for interrupting elements affecting "Titel" TextView
+    t =    73.90s     Synthesize event
+    t =    74.22s     Wait for app.pocketkey to idle
+    t =    74.90s Type 'iOS-Bank' into Target Application 'app.pocketkey'
+    t =    74.90s     Wait for app.pocketkey to idle
+    t =    75.02s     Find the Target Application 'app.pocketkey'
+    t =    75.88s     Check for interrupting elements affecting "PocketKey" Application
+    t =    76.04s     Synthesize event
+    t =    76.09s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    77.01s     Wait for app.pocketkey to idle
+    t =    77.06s Waiting 30.0s for Any (First Match) to exist
+    t =    78.12s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    78.12s         Checking existence of `Any (First Match)`
+    t =    78.68s Find the Any (First Match)
+    t =    79.58s Checking existence of `"Speichern" Button`
+    t =    80.48s Tap "Speichern" Button
+    t =    80.48s     Wait for app.pocketkey to idle
+    t =    80.48s     Find the "Speichern" Button
+    t =    81.49s     Check for interrupting elements affecting "Speichern" Button
+    t =    81.72s     Synthesize event
+    t =    82.13s     Wait for app.pocketkey to idle
+    t =    82.26s Waiting 20.0s for Any (First Match) to exist
+    t =    83.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    83.32s         Checking existence of `Any (First Match)`
+    t =    84.37s Added attachment named '3-liste'
+    t =    84.37s Checking existence of `Any (First Match)`
+    t =    84.46s Tap Any (First Match)
+    t =    84.46s     Wait for app.pocketkey to idle
+    t =    84.46s     Find the Any (First Match)
+    t =    84.63s     Check for interrupting elements affecting "Zurück" Button
+    t =    84.73s     Synthesize event
+    t =    85.06s     Wait for app.pocketkey to idle
+    t =    85.06s Waiting 30.0s for Any (First Match) to exist
+    t =    86.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    86.10s         Checking existence of `Any (First Match)`
+    t =    86.38s Find the Any (First Match)
+    t =    86.79s Checking existence of `"Sperren" Button`
+    t =    87.02s Tap "Sperren" Button
+    t =    87.02s     Wait for app.pocketkey to idle
+    t =    87.03s     Find the "Sperren" Button
+    t =    87.44s     Check for interrupting elements affecting "Sperren" Button
+    t =    87.62s     Synthesize event
+    t =    87.98s     Wait for app.pocketkey to idle
+    t =    88.06s Waiting 20.0s for Any (First Match) to exist
+    t =    89.08s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    89.08s         Checking existence of `Any (First Match)`
+    t =    90.42s Checking existence of `Any (First Match)`
+    t =    90.82s Waiting 30.0s for Any (First Match) to exist
+    t =    91.86s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    91.86s         Checking existence of `Any (First Match)`
+    t =    92.24s Find the Any (First Match)
+    t =    92.84s Checking existence of `"Master-Passwort" TextView`
+    t =    93.55s Tap "Master-Passwort" TextView
+    t =    93.55s     Wait for app.pocketkey to idle
+    t =    93.55s     Find the "Master-Passwort" TextView
+    t =    93.99s     Check for interrupting elements affecting "Master-Passwort" TextView
+    t =    94.12s     Synthesize event
+    t =    94.45s     Wait for app.pocketkey to idle
+    t =    94.46s Type 'korrekt-pferd-batt...' into Target Application 'app.pocketkey'
+    t =    94.46s     Wait for app.pocketkey to idle
+    t =    94.47s     Find the Target Application 'app.pocketkey'
+    t =    94.52s     Check for interrupting elements affecting "PocketKey" Application
+    t =    94.59s     Synthesize event
+    t =    94.59s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    95.28s     Wait for app.pocketkey to idle
+    t =    95.31s Waiting 90.0s for Any (First Match) to exist
+    t =    96.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    96.40s         Checking existence of `Any (First Match)`
+    t =    96.91s         Capturing element debug description
+    t =    97.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    97.34s         Checking existence of `Any (First Match)`
+    t =    97.71s         Capturing element debug description
+    t =    98.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    98.36s         Checking existence of `Any (First Match)`
+    t =    98.92s         Capturing element debug description
+    t =    99.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    99.35s         Checking existence of `Any (First Match)`
+    t =    99.73s         Capturing element debug description
+    t =   100.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   100.34s         Checking existence of `Any (First Match)`
+    t =   101.70s         Capturing element debug description
+    t =   102.34s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   102.35s         Checking existence of `Any (First Match)`
+    t =   102.77s         Capturing element debug description
+    t =   103.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   103.41s         Checking existence of `Any (First Match)`
+    t =   104.43s         Capturing element debug description
+    t =   105.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   105.38s         Checking existence of `Any (First Match)`
+    t =   105.68s         Capturing element debug description
+    t =   106.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   106.41s         Checking existence of `Any (First Match)`
+    t =   107.11s         Capturing element debug description
+    t =   107.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   107.32s         Checking existence of `Any (First Match)`
+    t =   108.21s         Capturing element debug description
+    t =   108.32s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   108.32s         Checking existence of `Any (First Match)`
+    t =   109.34s Added attachment named '4-entsperrt'
+    t =   109.36s Tear Down
+Test Case '-[PocketKeyUITests.PocketKeyUITests testVaultLifecycle]' passed (109.921 seconds).
+Test Suite 'PocketKeyUITests' passed at 2026-12-11 14:39:06.127.
+	 Executed 1 test, with 0 failures (0 unexpected) in 109.921 (109.922) seconds
+Test Suite 'PocketKeyUITests.xctest' passed at 2026-12-11 14:39:06.128.
+	 Executed 1 test, with 0 failures (0 unexpected) in 109.921 (109.923) seconds
+Test Suite 'All tests' passed at 2026-12-11 14:39:06.129.
+	 Executed 1 test, with 0 failures (0 unexpected) in 109.921 (109.926) seconds
+2026-12-11 14:39:10.737 xcodebuild[33877:90348] [MT] IDETestOperationsObserverDebug: 135.061 elapsed -- Testing started completed.
+2026-12-11 14:39:10.738 xcodebuild[33877:90348] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-11 14:39:10.738 xcodebuild[33877:90348] [MT] IDETestOperationsObserverDebug: 135.064 sec, +135.064 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/PocketKey/PocketKey/simbuild/Logs/Test/Test-PocketKey-2026.12.11_14-36-27-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
