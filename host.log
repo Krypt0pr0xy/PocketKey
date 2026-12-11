@@ -1,0 +1,40 @@
+> Task :shared:generateResourceAccessorsForDesktopMain SKIPPED
+> Task :shared:convertXmlValueResourcesForJvmShared NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForJvmShared NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForJvmShared NO-SOURCE
+> Task :shared:generateResourceAccessorsForJvmShared SKIPPED
+> Task :shared:generateActualResourceCollectorsForDesktopMain SKIPPED
+> Task :shared:generateComposeResClass SKIPPED
+> Task :shared:generateExpectResourceCollectorsForCommonMain SKIPPED
+> Task :shared:assembleDesktopMainResources
+> Task :shared:desktopProcessResources
+> Task :shared:processDesktopMainResources SKIPPED
+> Task :shared:convertXmlValueResourcesForCommonTest NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForCommonTest NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForCommonTest NO-SOURCE
+> Task :shared:generateResourceAccessorsForCommonTest SKIPPED
+> Task :shared:convertXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :shared:copyNonXmlValueResourcesForDesktopTest NO-SOURCE
+> Task :shared:prepareComposeResourcesTaskForDesktopTest NO-SOURCE
+> Task :shared:generateResourceAccessorsForDesktopTest SKIPPED
+> Task :shared:assembleDesktopTestResources
+> Task :shared:desktopTestProcessResources
+> Task :shared:processDesktopTestResources SKIPPED
+> Task :shared:compileKotlinDesktop
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/commonMain/kotlin/app/pocketkey/net/Net.kt:34:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/commonMain/kotlin/app/pocketkey/platform/Platform.kt:7:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/commonMain/kotlin/app/pocketkey/sync/SyncService.kt:134:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pairing.Offer'.
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/commonMain/kotlin/app/pocketkey/ui/VaultScreens.kt:317:75 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/jvmShared/kotlin/app/pocketkey/UpdateSig.kt:22:26 'constructor(p0: String!): URL' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/jvmShared/kotlin/app/pocketkey/UpdateSig.kt:45:26 'constructor(p0: String!): URL' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/jvmShared/kotlin/app/pocketkey/UpdateSig.kt:53:156 'constructor(p0: URL!, p1: String!): URL' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/jvmShared/kotlin/app/pocketkey/net/Net.jvm.kt:26:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+w: file:///home/runner/work/PocketKey/PocketKey/shared/src/jvmShared/kotlin/app/pocketkey/platform/Platform.jvm.kt:7:1 'expect'/'actual' classes (including interfaces, objects, annotations, enums, and 'actual' typealiases) are in Beta. Consider using the '-Xexpect-actual-classes' flag to suppress this warning. Also see: https://youtrack.jetbrains.com/issue/KT-61573
+
+> Task :shared:compileDesktopMainJava NO-SOURCE
+> Task :shared:desktopMainClasses
+> Task :shared:desktopJar
+> Task :shared:compileTestKotlinDesktop
+> Task :shared:compileDesktopTestJava NO-SOURCE
+> Task :shared:desktopTestClasses
+> Task :shared:desktopTest

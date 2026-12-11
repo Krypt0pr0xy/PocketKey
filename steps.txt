@@ -1,0 +1,12 @@
+== Installieren
+== Warte auf Tresor (Argon2id 128 MiB)
+== Neuer Eintrag
+== FLAG_SECURE: Screenshot muss schwarz sein
+== Im Hintergrund sperren
+== Bildschirmfotos erlauben (nur für die Sichtprüfung)
+== OK: Phase 1 bestanden
+== Handy↔PC: warte auf Kopplungscode der PC-Seite
+== Gekoppelt? Master-Passwort eingeben
+== Warte auf Eintrag vom PC
+== Warte, bis der PC den Eintrag vom Handy hat
+== OK: Handy↔PC-Sync in beide Richtungen
