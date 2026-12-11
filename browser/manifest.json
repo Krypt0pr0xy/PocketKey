@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "PocketKey",
+  "short_name": "PocketKey",
+  "version": "1.0.0",
+  "description": "Logins aus deinem PocketKey-Tresor auf Webseiten ausfüllen. Braucht die PocketKey-App auf dem PC.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwE+aShDvfDbgwmmooDcHAncpdKjF1MJNyMu9TnWrCGt3eVPtXzvjAYaAK0xOQMS5rRMcozFAP+oybyr4aCH75chtUYhrIKhBgnhne7aoEFReyH/8aw8SRNkEoUZHYY/dHUYAFgeJklTvvLiR/OVw2kgsQiJh2+m96ISuU70bxThBI3rE5lF2E/3CA6UUpq7ExsSR4OC5BNiiE3FgUaYTAGd0V6L8iUBySl9zYNlVsWgpOVo1nG3YJhNyFpYWRA3pg/oQymjRLRIkdvpTcI4cdO6AV5gfMQ/J1u/zWWINfoq2FogBHmk2QjzwsGI7LY7UzlHFEpPDP3xZtyrIxkHbNwIDAQAB",
+  "minimum_chrome_version": "102",
+  "permissions": ["nativeMessaging", "activeTab", "scripting", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PocketKey",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Ctrl+Shift+L", "mac": "Command+Shift+L" } } },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}

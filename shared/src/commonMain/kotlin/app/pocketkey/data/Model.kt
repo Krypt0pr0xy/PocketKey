@@ -114,6 +114,8 @@ data class Settings(
     val manualPeers: List<String> = emptyList(),
     val sidebarCollapsed: Boolean = false,
     val autoUpdate: Boolean = true,
+    /** Browser-Addon darf sich verbinden (nur PC). */
+    val browserAddon: Boolean = false,
     /** Passwortgenerator: zuletzt verwendete Einstellungen. */
     val gen: GenOptions = GenOptions(),
 )

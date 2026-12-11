@@ -39,6 +39,13 @@ interface PlatformServices {
     /** QR-Code als Pixelmatrix (true = dunkel), null wenn nicht unterstützt. */
     fun qrMatrix(text: String): Array<BooleanArray>? = null
 
+    // ---- Browser-Addon (nur PC) ----
+    val canBrowserAddon: Boolean get() = false
+    /** Anbindung ein-/ausschalten; liefert Fehlermeldung oder null. */
+    fun setBrowserAddon(on: Boolean): String? = null
+    fun browserClientCount(): Int = 0
+    fun removeBrowserClients() {}
+
     /** Bildschirmfotos verhindern (Android FLAG_SECURE). */
     fun setSecureScreen(on: Boolean) {}
 }

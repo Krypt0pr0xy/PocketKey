@@ -1,0 +1,21 @@
+:root { --p:#1739C9; --onp:#fff; --bg:#E9ECF2; --card:#fff; --tx:#0B0F1A; --sub:#4E5566; --line:#D3D8E2; --err:#C62828; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --p:#3D5CFF; --bg:#0B0D14; --card:#151927; --tx:#F1F3F9; --sub:#A0A7BA; --line:#242A3B; --err:#FF6B6B; } }
+* { box-sizing: border-box; }
+body { margin:0; width:340px; min-height:120px; background:var(--bg); color:var(--tx); font:14px/1.4 system-ui, "Segoe UI", Roboto, sans-serif; }
+header { display:flex; align-items:center; gap:8px; padding:10px 14px; background:var(--p); color:var(--onp); font-weight:800; font-size:16px; }
+header img { width:22px; height:22px; border-radius:5px; }
+main { padding:12px 14px 14px; }
+.site { color:var(--sub); font-size:12px; margin:0 0 8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.hint { color:var(--sub); margin:6px 0; }
+.err { color:var(--err); }
+.list { display:flex; flex-direction:column; gap:6px; }
+.item { display:flex; align-items:center; gap:10px; width:100%; padding:9px 10px; border:1px solid var(--line); border-left:4px solid var(--p); border-radius:4px; background:var(--card); color:var(--tx); text-align:left; cursor:pointer; font:inherit; }
+.item:hover, .item:focus-visible { outline:2px solid var(--p); outline-offset:-1px; }
+.item .t { font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.item .u { color:var(--sub); font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.item .txt { flex:1; min-width:0; }
+.badge { font-size:11px; font-weight:700; padding:1px 6px; border-radius:3px; background:var(--p); color:var(--onp); }
+button.btn { margin-top:10px; padding:8px 14px; border:0; border-radius:4px; background:var(--p); color:var(--onp); font:inherit; font-weight:700; cursor:pointer; }
+button.link { margin-top:8px; padding:0; border:0; background:none; color:var(--p); font:inherit; cursor:pointer; }
+.code { font:700 22px/1.2 ui-monospace, Consolas, monospace; letter-spacing:2px; color:var(--p); margin:8px 0; }
+.ok { color:#2EA66F; font-weight:700; }

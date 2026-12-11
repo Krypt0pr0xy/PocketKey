@@ -17,6 +17,8 @@ import androidx.compose.ui.window.rememberWindowState
 import app.pocketkey.App
 import app.pocketkey.AppState
 import app.pocketkey.BackHolder
+import app.pocketkey.BrowserBridge
+import app.pocketkey.NativeHostInstall
 import app.pocketkey.DesktopInfo
 import app.pocketkey.DesktopServices
 import app.pocketkey.LocalBack
@@ -58,12 +60,15 @@ fun main(args: Array<String>) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     val state = AppState(store, scope, services)
     state.start()
+    val bridge = BrowserBridge(state) { services.confirmBrowser(it) }
+    services.bridge = bridge
+    if (state.settings.browserAddon) { NativeHostInstall.install(); runCatching { bridge.start() } }
 
     application {
         val back = remember { BackHolder() }
         val ws = rememberWindowState(width = 1280.dp, height = 820.dp)
         Window(
-            onCloseRequest = { state.lock(); state.stop(); exitApplication() },
+            onCloseRequest = { bridge.stop(); state.lock(); state.stop(); exitApplication() },
             title = "PocketKey",
             icon = AppIcon,
             state = ws,

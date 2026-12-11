@@ -23,6 +23,34 @@ class DesktopServices(private val frame: () -> Frame?) : PlatformServices {
     override val platform = DesktopInfo.platform
     override val versionName = DesktopInfo.versionName
 
+    /** Wird von Main gesetzt, sobald der App-Zustand existiert. */
+    var bridge: BrowserBridge? = null
+    override val canBrowserAddon get() = bridge != null
+    override fun setBrowserAddon(on: Boolean): String? {
+        val b = bridge ?: return "Nicht verfügbar"
+        return if (on) NativeHostInstall.install() ?: runCatching { b.start(); null }.getOrElse { it.message ?: "Fehler" }
+        else { b.stop(); NativeHostInstall.uninstall(); null }
+    }
+    override fun browserClientCount() = bridge?.clients()?.size ?: 0
+    override fun removeBrowserClients() { bridge?.removeAllClients() }
+
+    /** Rückfrage, wenn sich ein Browser-Addon verbinden will. */
+    fun confirmBrowser(code: String): Boolean {
+        var ok = false
+        javax.swing.SwingUtilities.invokeAndWait {
+            val f = frame()
+            runCatching { f?.isVisible = true; f?.toFront(); f?.requestFocus() }
+            ok = javax.swing.JOptionPane.showConfirmDialog(
+                f,
+                "Ein Browser-Addon möchte sich mit PocketKey verbinden.\n\nPrüfcode: $code\n\nZeigt das Addon genau diesen Code an?\nNur dann auf „Ja“ klicken.",
+                "PocketKey – Browser-Addon verbinden",
+                javax.swing.JOptionPane.YES_NO_OPTION,
+                javax.swing.JOptionPane.WARNING_MESSAGE,
+            ) == javax.swing.JOptionPane.YES_OPTION
+        }
+        return ok
+    }
+
     private val hints: List<Pair<DataFlavor, ByteArray>> = runCatching {
         val map = SystemFlavorMap.getDefaultFlavorMap() as SystemFlavorMap
         fun flavor(native: String, data: ByteArray): Pair<DataFlavor, ByteArray> {

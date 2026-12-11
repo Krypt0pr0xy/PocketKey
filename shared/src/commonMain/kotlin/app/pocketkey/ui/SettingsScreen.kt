@@ -137,6 +137,20 @@ fun SettingsScreen(a: AppState, bottomBar: @Composable () -> Unit) {
                 }
                 TextButton(onClick = { confirmExport = true }) { Text("Als CSV exportieren (unverschlüsselt) …", color = MaterialTheme.colorScheme.error) }
 
+                if (svc.canBrowserAddon) {
+                    Header("Browser-Addon", Modifier.padding(top = 8.dp))
+                    Toggle("Browser-Addon erlauben", "Brave, Chrome, Edge: Logins auf Webseiten ausfüllen. Nur bei entsperrtem Tresor, nur auf Klick und nur für passende Adressen. Jedes Addon muss hier einmal bestätigt werden.", st.browserAddon) { on ->
+                        val e = svc.setBrowserAddon(on)
+                        if (e == null) a.updateSettings(st.copy(browserAddon = on)) else a.message = e
+                    }
+                    val n = remember(a.rev, st.browserAddon) { svc.browserClientCount() }
+                    if (n > 0) Row(verticalAlignment = Alignment.CenterVertically) {
+                        Hint("$n Addon${if (n == 1) "" else "s"} verbunden", Modifier.weight(1f))
+                        TextButton(onClick = { svc.removeBrowserClients(); a.refresh(); a.message = "Alle Addons getrennt" }) { Text("Alle trennen") }
+                    }
+                    TextButton(onClick = { svc.openUrl("https://github.com/Krypt0pr0xy/PocketKey#browser-addon") }) { Text("Addon installieren …") }
+                }
+
                 Header("Gerät", Modifier.padding(top = 8.dp))
                 Text(a.device.name, style = MaterialTheme.typography.bodyLarge)
                 Hint("So erscheint dieses Gerät auf deinen anderen Geräten.")

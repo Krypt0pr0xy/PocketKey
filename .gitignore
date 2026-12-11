@@ -12,3 +12,4 @@ keystore/
 dist/
 iosApp/*.xcodeproj
 iosApp/build/
+node_modules/

@@ -29,6 +29,14 @@ Implementierung: Auf Android und PC läuft BouncyCastle 1.82. Auf iOS läuft ein
 - **Abgleich:** UDP-Ankündigungen sind mit dem Sync-Schlüssel verschlüsselt, Fremde sehen nur Zufallsbytes. Die Verbindung nutzt einen hybriden Handshake, bei dem beide Seiten nachweisen, dass sie den Tresorschlüssel kennen. Danach läuft ein ChaCha20-Poly1305-Kanal mit Zähler-Nonces (schützt vor Wiederholung). Die Einträge sind zusätzlich Ende-zu-Ende verschlüsselt.
 - Angenommen werden nur private, lokale Adressen oder ausdrücklich eingetragene feste Adressen (z. B. Tailscale). Fehlversuche führen zu einer Sperre. Sync läuft nur bei entsperrtem Tresor und sichtbarer App.
 
+## Browser-Addon (PC)
+- Standardmässig **aus**. Einschalten in den Einstellungen der PC-App.
+- Weg: Addon ⇄ Native Messaging (der Browser startet den Host nur für die feste Addon-ID) ⇄ Host ⇄ App über TCP **nur auf 127.0.0.1**. Die App verlangt dafür ein 256-Bit-Token, das in einer nur für den Benutzer lesbaren Datei liegt.
+- Jedes Addon muss in der App **einmal bestätigt** werden; App und Addon zeigen dazu denselben Prüfcode. Danach weist sich das Addon mit einem 256-Bit-Schlüssel aus. Die App speichert davon nur den SHA-256-Wert. *Alle trennen* widerruft alle Addons.
+- Antworten gibt es nur bei entsperrtem Tresor. Die Liste enthält keine Passwörter. Ein Passwort wird nur für einen Eintrag geliefert, dessen gespeicherte Adresse zur Seite passt: gleicher Host oder Subdomain, kein Wechsel von https auf http, gleicher Port, keine Erweiterung auf öffentliche Endungen oder IP-Adressen.
+- Ausgefüllt wird nur auf **Klick**, nie automatisch, nur im Hauptframe (keine eingebetteten Fremdseiten) und nur, wenn die Seite beim Ausfüllen noch dieselbe Herkunft hat.
+- Restrisiko: Schadsoftware unter demselben Benutzerkonto kann das Token lesen; bei entsperrtem Tresor kann sie dann wie das Addon fragen. Das gilt ebenso für KeePassXC-Browser, und solche Schadsoftware könnte ohnehin Tastatureingaben mitlesen.
+
 ## Vergleich mit KeePass (KDBX 4)
 | | KeePass | PocketKey |
 |---|---|---|

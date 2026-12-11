@@ -41,6 +41,8 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 OUT="$TMP/apk"; mkdir -p "$OUT"
 cp "$APK" "$OUT/PocketKey.apk"
 cp desktop/build/dist/PocketKey-linux.jar desktop/build/dist/PocketKey-windows.jar "$OUT/"
+# Browser-Addon (Brave/Chrome/Edge) als ZIP zum Entpacken und "Entpackte Erweiterung laden"
+python3 -c "import shutil,sys; shutil.make_archive(sys.argv[1], 'zip', 'browser')" "$OUT/PocketKey-Browser"
 
 for os in windows linux; do
   P="$TMP/pkg-$os/PocketKey"; mkdir -p "$P/lib"
@@ -77,7 +79,7 @@ SIGKEY=keystore/update-ed25519.pem
 [ -f "$SIGKEY" ] || { echo "Signaturschlüssel $SIGKEY fehlt" >&2; exit 1; }
 openssl pkeyutl -sign -inkey "$SIGKEY" -rawin -in "$OUT/version.json" | base64 -w0 > "$OUT/version.sig"
 openssl pkeyutl -verify -pubin -inkey <(openssl pkey -in "$SIGKEY" -pubout) -rawin -in "$OUT/version.json" -sigfile <(base64 -d "$OUT/version.sig") >/dev/null
-printf 'PocketKey %s (Commit %s)\n\n- Android: %s/PocketKey.apk\n- Windows: %s/PocketKey-Setup.exe\n- Linux (Debian/Ubuntu): %s/PocketKey.deb\n- Linux (andere): %s/PocketKey-Linux.tar.gz\n' "$VER" "$REV" "$REPO" "$REPO" "$REPO" "$REPO" > "$OUT/README.md"
+printf 'PocketKey %s (Commit %s)\n\n- Android: %s/PocketKey.apk\n- Windows: %s/PocketKey-Setup.exe\n- Linux (Debian/Ubuntu): %s/PocketKey.deb\n- Linux (andere): %s/PocketKey-Linux.tar.gz\n- Browser-Addon: %s/PocketKey-Browser.zip\n' "$VER" "$REV" "$REPO" "$REPO" "$REPO" "$REPO" "$REPO" > "$OUT/README.md"
 ls -la "$OUT"
 git -C "$OUT" init -q -b apk
 git -C "$OUT" add -A

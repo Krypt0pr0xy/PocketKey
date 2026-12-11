@@ -14,6 +14,7 @@
   <a href="https://github.com/Krypt0pr0xy/PocketKey/raw/ios/PocketKey.ipa"><img src="https://img.shields.io/badge/Download-iOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="iOS herunterladen"></a>
   <a href="https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey-Setup.exe"><img src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows herunterladen"></a>
   <a href="https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey.deb"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux herunterladen"></a>
+  <a href="https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey-Browser.zip"><img src="https://img.shields.io/badge/Browser--Addon-Brave%20%7C%20Chrome%20%7C%20Edge-FB542B?style=for-the-badge&logo=brave&logoColor=white" alt="Browser-Addon herunterladen"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/ML--KEM--768-post--quanten--sicher-7F52FF?style=for-the-badge" alt="ML-KEM-768">
@@ -42,6 +43,7 @@
 | 🆘 **Wiederherstellung** | Wiederherstellungsschlüssel zum Ausdrucken. Gerät verloren? *Tresorschlüssel erneuern* sperrt es aus |
 | 📥 **Import / Export** | CSV aus KeePass, Bitwarden, Chrome usw., verschlüsselte Sicherung, CSV-Export |
 | 🎨 **4 Designs** | Kontrast, Feuilleton, Magazin, Terminal, jeweils hell und dunkel, gleich wie in allen Pocket-Apps |
+| 🧩 **Browser-Addon** | Brave, Chrome, Edge: Logins mit einem Klick ausfüllen, nur auf passenden Seiten und nur bei entsperrtem Tresor |
 | ⬆️ **Signierte Updates** | Die App installiert nur Updates mit gültiger Ed25519-Signatur |
 
 ## Sicherheit
@@ -72,6 +74,13 @@ Die Kryptografie wird gegen RFC- und FIPS-Testvektoren und gegen BouncyCastle ge
 | **Windows** | [**PocketKey-Setup.exe**](https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey-Setup.exe) ausführen (ohne Admin-Rechte, Startmenü und Desktop) |
 | **Linux** | [**PocketKey.deb**](https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey.deb) für Debian/Ubuntu/Mint, sonst [PocketKey-Linux.tar.gz](https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey-Linux.tar.gz) entpacken und `PocketKey.sh` starten |
 
+### Browser-Addon
+
+1. In der PC-App: *Einstellungen → Browser-Addon erlauben*.
+2. [**PocketKey-Browser.zip**](https://github.com/Krypt0pr0xy/PocketKey/raw/apk/PocketKey-Browser.zip) herunterladen und entpacken.
+3. In Brave `brave://extensions` öffnen (Chrome: `chrome://extensions`, Edge: `edge://extensions`), *Entwicklermodus* einschalten, *Entpackte Erweiterung laden* und den entpackten Ordner wählen. Danach den Browser neu starten.
+4. Auf einer Login-Seite das PocketKey-Symbol anklicken (oder `Strg+Umschalt+L`), *Mit PocketKey verbinden* und in der App bestätigen, wenn der Prüfcode übereinstimmt.
+
 **Zweites Gerät verbinden:** Auf dem ersten Gerät *Sync → Kopplungscode anzeigen*, auf dem neuen *Mit Tresor auf anderem Gerät verbinden*, QR-Code scannen, Master-Passwort eingeben. Beide Geräte müssen im selben Netzwerk sein (oder unter *Feste Adressen* eingetragen, z. B. über Tailscale).
 
 ## Für Entwickler
@@ -83,10 +92,11 @@ Die Kryptografie wird gegen RFC- und FIPS-Testvektoren und gegen BouncyCastle ge
 scripts/publish.sh                    # alles bauen, signieren und auf Branch apk veröffentlichen
 ```
 
-Automatisch auf GitHub: iOS-Build mit Tests und UI-Test im iPhone-Simulator (`ios.yml`), Android-APK im Emulator inkl. Sync Handy ↔ PC (`android-e2e.yml`).
+Automatisch auf GitHub: iOS-Build mit Tests und UI-Test im iPhone-Simulator (`ios.yml`), Android-APK im Emulator inkl. Sync Handy ↔ PC (`android-e2e.yml`), Browser-Addon im echten Chromium mit App und Native-Messaging-Host (`browser-e2e.yml`).
 
 ```
 app/       Android: MainActivity, Manifest
+browser/   Browser-Addon (Manifest V3) für Brave, Chrome, Edge
 desktop/   PC: Fenster, Einzelinstanz, Strg+L sperrt
 iosApp/    iPhone: SwiftUI-Hülle, XcodeGen-Projekt, UI-Test
 shared/    gemeinsamer Code (Compose Multiplatform)
