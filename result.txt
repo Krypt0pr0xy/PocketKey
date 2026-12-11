@@ -1,0 +1,10 @@
+OK   Prüfcode in App und Addon gleich (6E51-FA9B / 6E51-FA9B)
+OK   nur passender Login angeboten: ["Testseite"]
+OK   Liste enthält kein Passwort
+OK   2FA-Code angezeigt (616796)
+OK   Benutzername ausgefüllt
+OK   Passwort ausgefüllt
+OK   Suchfeld unberührt
+OK   fremde Seite: kein Login angeboten
+OK   App beendet: Meldung "PocketKey läuft nicht"
+Alles bestanden
